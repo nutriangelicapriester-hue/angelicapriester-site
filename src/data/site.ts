@@ -3,8 +3,7 @@ export const site = {
   name: 'Angélica Priester',
   role: 'Nutricionista e Esteticista',
   url: 'https://angelicapriester.com.br',
-  // TODO: confirmar número do CRN (CRN-8 = Paraná)
-  crn: 'CRN-8 00000',
+  crn: 'CRN-8 16894',
   years: 9,
   whatsapp: '5546991205575',
   whatsappDisplay: '(46) 99120-5575',

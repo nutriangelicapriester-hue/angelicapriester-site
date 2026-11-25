@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Arch from '../components/Arch.astro';
+import retrato from '../assets/fotos/angelica-retrato.jpg';
+import varanda from '../assets/fotos/angelica-varanda-recorte.jpg';
 import Icon from '../components/Icon.astro';
 import { site, programs } from '../data/site';
 import { waLink } from '../lib/wa';
@@ -44,8 +47,13 @@ const faqs = [
           <li><strong>Dupla formação</strong> nutrição e estética</li>
           <li><strong>Online</strong> e em {site.city}</li>
         </ul>
+        <p class="reg">Nutricionista {site.crn}</p>
       </div>
-      <div class="hero-art"><Arch /></div>
+      <div class="hero-art">
+        <Arch>
+          <Image src={retrato} alt="Angélica Priester, nutricionista e esteticista, sorrindo com a mão no queixo" widths={[360, 540, 720, 880]} sizes="(min-width: 900px) 440px, 300px" loading="eager" fetchpriority="high" style="object-position: 50% 22%" />
+        </Arch>
+      </div>
     </div>
   </section>
 
@@ -146,7 +154,11 @@ const faqs = [
   <!-- SOBRE -->
   <section class="section about">
     <div class="container about-grid">
-      <div class="reveal"><Arch tone="areia" sun={false} label="Foto da Angélica atendendo" /></div>
+      <div class="reveal">
+        <Arch tone="areia" sun={false}>
+          <Image src={varanda} alt="Angélica Priester na varanda, sorrindo, com o braço tatuado apoiado no parapeito" widths={[360, 540, 720, 840]} sizes="(min-width: 900px) 420px, 360px" style="object-position: 50% 40%" />
+        </Arch>
+      </div>
       <div class="reveal">
         <span class="eyebrow">Prazer, Angélica</span>
         <h2>Sou nerd de pele, <em>com orgulho.</em></h2>
@@ -229,6 +241,7 @@ const faqs = [
   .trust { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--linha); padding-top: 1.5rem; }
   .trust li { font-size: .82rem; line-height: 1.4; color: var(--text-soft); }
   .trust strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; color: var(--petroleo); }
+  .reg { font-size: .78rem; letter-spacing: .06em; color: var(--text-soft); margin: 1rem 0 0; }
   .hero-art { max-width: 300px; width: 100%; justify-self: center; }
   @media (min-width: 900px) {
     .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
