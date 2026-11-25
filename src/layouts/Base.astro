@@ -1,0 +1,100 @@
+---
+import '@fontsource-variable/lora/wght.css';
+import '@fontsource-variable/lora/wght-italic.css';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFloat from '../components/WhatsAppFloat.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>[];
+  waMessage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image = '/og-default.jpg', jsonLd = [], waMessage, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
+const ogImage = new URL(image, site.url).href;
+
+const baseLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['HealthAndBeautyBusiness', 'MedicalBusiness'],
+    '@id': `${site.url}/#negocio`,
+    name: `${site.name} — ${site.role}`,
+    url: site.url,
+    telephone: `+${site.whatsapp}`,
+    image: ogImage,
+    areaServed: [{ '@type': 'City', name: site.city }, { '@type': 'Country', name: 'Brasil' }],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.city,
+      addressRegion: site.state,
+      addressCountry: 'BR',
+    },
+    sameAs: [site.instagram],
+    founder: { '@id': `${site.url}/#angelica` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${site.url}/#angelica`,
+    name: site.name,
+    jobTitle: site.role,
+    url: `${site.url}/sobre`,
+    sameAs: [site.instagram],
+    knowsAbout: ['Melasma', 'Acne', 'Nutrição', 'Estética', 'Skincare', 'Saúde intestinal'],
+  },
+];
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#244c4a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {[...baseLd, ...jsonLd].map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <Header waMessage={waMessage} />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFloat message={waMessage} />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } }),
+        { rootMargin: '0px 0px -8% 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+    <style>
+      .skip { position: absolute; left: 1rem; top: -100px; z-index: 100; background: var(--petroleo); color: var(--espuma); padding: .6rem 1rem; border-radius: 8px; }
+      .skip:focus { top: 1rem; }
+    </style>
+  </body>
+</html>

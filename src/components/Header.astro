@@ -1,0 +1,75 @@
+---
+import Logo from './Logo.astro';
+import { waLink } from '../lib/wa';
+const { waMessage } = Astro.props;
+const nav = [
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/acompanhamentos', label: 'Acompanhamentos' },
+  { href: '/resultados', label: 'Resultados' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contato', label: 'Contato' },
+];
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand" aria-label="Angélica Priester — página inicial"><Logo /></a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {nav.map((i) => <li><a href={i.href} aria-current={path.startsWith(i.href) ? 'page' : undefined}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="btn btn-primary cta" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-header">Agendar conversa</a>
+
+    <details class="mobile">
+      <summary aria-label="Abrir menu"><span></span><span></span></summary>
+      <div class="panel">
+        <ul>
+          {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
+        </ul>
+        <a class="btn btn-primary" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-menu">Agendar conversa</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(247 241 231 / .9);
+    backdrop-filter: saturate(1.2) blur(10px);
+    -webkit-backdrop-filter: saturate(1.2) blur(10px);
+    border-bottom: 1px solid rgb(214 201 178 / .6);
+  }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
+  .brand { text-decoration: none; }
+  .nav, .cta { display: none; }
+
+  .mobile summary {
+    list-style: none; cursor: pointer; width: 44px; height: 44px;
+    display: grid; place-content: center; gap: 6px; border-radius: 50%;
+  }
+  .mobile summary::-webkit-details-marker { display: none; }
+  .mobile summary span { display: block; width: 22px; height: 1.5px; background: var(--petroleo); transition: transform .25s ease; }
+  .mobile[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .mobile[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+  .panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--espuma); border-bottom: 1px solid var(--linha);
+    padding: 1rem var(--gutter) 1.5rem;
+  }
+  .panel ul { list-style: none; margin: 0 0 1rem; padding: 0; }
+  .panel li a { display: block; padding: .8rem 0; font-family: var(--font-serif); font-size: 1.35rem; color: var(--petroleo); text-decoration: none; border-bottom: 1px solid rgb(214 201 178 / .5); }
+  .panel .btn { width: 100%; }
+
+  @media (min-width: 960px) {
+    .mobile { display: none; }
+    .nav, .cta { display: block; }
+    .cta { display: inline-flex; min-height: 44px; padding: .6rem 1.3rem; font-size: .92rem; }
+    .nav ul { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .nav a { font-size: .92rem; color: var(--grafite); text-decoration: none; padding-block: .3rem; border-bottom: 1.5px solid transparent; }
+    .nav a:hover, .nav a[aria-current='page'] { color: var(--petroleo); border-color: var(--terracota); }
+  }
+</style>

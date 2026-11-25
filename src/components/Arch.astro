@@ -1,0 +1,30 @@
+---
+// Arco da identidade (sol terracota + ondas). Quando houver foto, ela entra dentro do arco.
+interface Props { label?: string; tone?: 'brisa' | 'areia'; sun?: boolean }
+const { label = 'Foto da Angélica', tone = 'brisa', sun = true } = Astro.props;
+const hasPhoto = Astro.slots.has('default');
+---
+<div class:list={['arch-wrap', { sun }]}>
+  <div class:list={['arch', tone]}>
+    {hasPhoto ? <slot /> : <span class="ph">{label}</span>}
+    <svg class="waves" viewBox="0 0 200 60" fill="none" aria-hidden="true">
+      <path d="M10 12c15-10 30 10 45 0s30 10 45 0 30 10 45 0 30 10 45 0" stroke="#F7F1E7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M10 32c15-10 30 10 45 0s30 10 45 0 30 10 45 0 30 10 45 0" stroke="#F7F1E7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M10 52c15-10 30 10 45 0s30 10 45 0 30 10 45 0 30 10 45 0" stroke="#A8B8AA" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+<style>
+  .arch-wrap { position: relative; width: 100%; max-width: 440px; margin-inline: auto; padding-top: 1.5rem; padding-right: 1.5rem; }
+  .arch { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); overflow: hidden; display: grid; place-items: center; }
+  .brisa { background: var(--brisa); }
+  .areia { background: var(--areia); }
+  .arch :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ph { font-family: var(--font-serif); font-style: italic; color: var(--mar); font-size: 1rem; opacity: .8; margin-top: -20%; }
+  .waves { position: absolute; left: 12%; right: 12%; bottom: 9%; width: 76%; }
+  .arch :global(img) ~ .waves { display: none; }
+  .sun::after {
+    content: ''; position: absolute; top: 0; right: 0;
+    width: 26%; aspect-ratio: 1; border-radius: 50%; background: var(--terracota);
+  }
+</style>

@@ -1,0 +1,322 @@
+---
+import Base from '../layouts/Base.astro';
+import Arch from '../components/Arch.astro';
+import Icon from '../components/Icon.astro';
+import { site, programs } from '../data/site';
+import { waLink } from '../lib/wa';
+
+const msg = 'Olá, Angélica! Vim pelo site e quero entender o que está acontecendo com a minha pele.';
+
+const tried = ['Ácido novo a cada mês', 'Sabonete “para pele oleosa”', 'O protocolo que deu certo para a amiga', 'Dieta cortando tudo', 'Manipulado sem acompanhamento'];
+
+const steps = [
+  { n: '01', t: 'A gente conversa', d: 'Você me chama no WhatsApp, me conta o que está vivendo com a pele e eu explico como funciona o acompanhamento. Sem compromisso.' },
+  { n: '02', t: 'Investigação', d: 'Na consulta eu olho para a pele e para você: alimentação, intestino, ciclo, sono, estresse, exames e a rotina de cuidados que você já usa.' },
+  { n: '03', t: 'Plano de dentro e de fora', d: 'Você sai com uma estratégia alimentar e um skincare personalizado, pensados juntos, que cabem na sua rotina.' },
+  { n: '04', t: 'Acompanhamento de perto', d: 'Retornos para ajustar o que for preciso e suporte pelo WhatsApp entre as consultas. Você não fica sozinha com as dúvidas.' },
+];
+
+const faqs = [
+  { q: 'Você atende online?', a: `Sim. Atendo presencialmente em ${site.city} (${site.state}) e online para todo o Brasil, por chamada de vídeo. O acompanhamento e o suporte pelo WhatsApp funcionam do mesmo jeito nos dois formatos.` },
+  { q: 'Preciso ter exames para começar?', a: 'Não precisa. Se você tiver exames recentes, eles ajudam. Se faltar alguma informação importante, eu te oriento sobre o que vale investigar.' },
+  { q: 'Vou ter que cortar tudo o que eu gosto de comer?', a: 'Não. O objetivo é entender o que, no seu caso, está pesando na pele. A estratégia é construída com você, respeitando a sua rotina e a sua relação com a comida.' },
+  { q: 'Quanto custa o acompanhamento?', a: 'Os valores e formatos eu envio diretamente pelo WhatsApp, junto com a explicação de como cada acompanhamento funciona.' },
+];
+---
+<Base
+  title="Angélica Priester | Nutricionista e Esteticista para Melasma e Acne"
+  description="Tratamento de melasma e acne de dentro para fora: nutrição e skincare personalizado com a nutricionista e esteticista Angélica Priester. Francisco Beltrão (PR) e online."
+  waMessage={msg}
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Nutrição + Estética · Melasma e acne</span>
+        <h1>Sua pele precisa ser <em>compreendida</em>, não combatida.</h1>
+        <p class="lead">Sou Angélica Priester, nutricionista e esteticista. Ajudo mulheres com melasma e acne a descobrir o que está por trás da pele e a cuidar dela de dentro, com alimentação, e de fora, com skincare personalizado.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
+          <a class="btn btn-ghost" href="/acompanhamentos">Ver acompanhamentos</a>
+        </div>
+        <ul class="trust" aria-label="Credenciais">
+          <li><strong>{site.years} anos</strong> cuidando de pele</li>
+          <li><strong>Dupla formação</strong> nutrição e estética</li>
+          <li><strong>Online</strong> e em {site.city}</li>
+        </ul>
+      </div>
+      <div class="hero-art"><Arch /></div>
+    </div>
+  </section>
+
+  <!-- PROBLEMA -->
+  <section class="section cycle">
+    <div class="container cycle-grid">
+      <div class="reveal">
+        <span class="eyebrow">Você conhece esse ciclo?</span>
+        <h2>Melhora, piora, <em>melhora de novo.</em></h2>
+      </div>
+      <div class="reveal">
+        <p class="lead">Por algumas semanas a pele responde. Depois a mancha volta, as espinhas voltam, e fica a sensação de que você fez alguma coisa errada.</p>
+        <p>Você não fez. Na maioria das vezes o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele. Tratar só um lado costuma dar um alívio que não dura.</p>
+        <ul class="tried" aria-label="O que você provavelmente já tentou">
+          {tried.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- DE DENTRO PARA FORA -->
+  <section class="section inside">
+    <div class="container">
+      <div class="inside-head reveal">
+        <span class="eyebrow light">O método</span>
+        <h2>Por que <em>de dentro para fora</em></h2>
+        <p class="lead">A pele é a superfície. A saúde, as profundezas.</p>
+      </div>
+      <div class="inside-grid">
+        <article class="card reveal">
+          <span class="tag">De dentro · Nutrição</span>
+          <h3>O que o seu corpo está dizendo pela pele</h3>
+          <ul>
+            <li>Saúde intestinal e inflamação</li>
+            <li>Alimentação e equilíbrio hormonal</li>
+            <li>Nutrientes que a pele usa para se reparar</li>
+            <li>Comportamento alimentar, sem terrorismo nutricional</li>
+          </ul>
+        </article>
+        <article class="card reveal">
+          <span class="tag">De fora · Estética</span>
+          <h3>Um skincare feito para a sua pele</h3>
+          <ul>
+            <li>Rotina personalizada, sem excesso de produtos</li>
+            <li>Cuidado com a barreira da pele</li>
+            <li>Fotoproteção que funciona no seu dia a dia</li>
+            <li>Ativos escolhidos com base em evidência</li>
+          </ul>
+        </article>
+      </div>
+      <p class="inside-note reveal">Uma profissional, as duas frentes. Você não precisa juntar a orientação de várias pessoas e torcer para que combinem.</p>
+    </div>
+  </section>
+
+  <!-- ACOMPANHAMENTOS -->
+  <section class="section programs">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">Acompanhamentos</span>
+        <h2>Escolha por onde <em>começar</em></h2>
+      </div>
+      <div class="program-grid">
+        <a class="program dsm reveal" href={programs.dsm.href}>
+          <span class="code">{programs.dsm.code}</span>
+          <h3>{programs.dsm.name}</h3>
+          <p>Para quem convive com manchas que clareiam e voltam. Um acompanhamento para entender os gatilhos do seu melasma e manter a pele sob controle a longo prazo.</p>
+          <span class="more">Conhecer o {programs.dsm.code} <Icon name="arrow" /></span>
+        </a>
+        <a class="program dsa reveal" href={programs.dsa.href}>
+          <span class="code">{programs.dsa.code}</span>
+          <h3>{programs.dsa.name}</h3>
+          <p>Para a acne adulta que insiste em voltar. Investigamos o que está alimentando as inflamações e montamos um cuidado de dentro e de fora para a sua pele.</p>
+          <span class="more">Conhecer o {programs.dsa.code} <Icon name="arrow" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section class="section steps-sec">
+    <div class="container">
+      <div class="reveal">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do primeiro contato ao <em>acompanhamento</em></h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class="reveal">
+            <span class="n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="section about">
+    <div class="container about-grid">
+      <div class="reveal"><Arch tone="areia" sun={false} label="Foto da Angélica atendendo" /></div>
+      <div class="reveal">
+        <span class="eyebrow">Prazer, Angélica</span>
+        <h2>Sou nerd de pele, <em>com orgulho.</em></h2>
+        <p>Sou formada em Nutrição e em Estética e Cosmetologia, e há {site.years} anos me dedico a entender por que a pele de cada mulher reage do jeito que reage. Estudo muito, vou atrás da evidência científica e não me contento com a resposta pronta.</p>
+        <p>No consultório e fora dele, gosto de coisas simples: praia, gente de verdade, conversa franca. É assim que eu atendo também.</p>
+        <ul class="creds">
+          <li>Graduação em Nutrição</li>
+          <li>Graduação em Estética e Cosmetologia</li>
+          <li>Especialização em personalização de skincare</li>
+          <li>Especialização em saúde intestinal</li>
+          <li>Especialização em comportamento alimentar</li>
+        </ul>
+        <a class="link-arrow" href="/sobre">Conhecer minha história <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="section proof">
+    <div class="container">
+      <div class="center reveal">
+        <span class="eyebrow">Quem já passou por aqui</span>
+        <h2>O que as pacientes <em>contam</em></h2>
+      </div>
+      <div class="quotes">
+        {[1, 2, 3].map(() => (
+          <figure class="quote reveal">
+            <blockquote>[Depoimento real de paciente, aguardando envio]</blockquote>
+            <figcaption>Paciente · acompanhamento</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="center"><a class="link-arrow" href="/resultados">Ver resultados <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="container faq-grid">
+      <div class="reveal">
+        <span class="eyebrow">Dúvidas comuns</span>
+        <h2>Antes de <em>começar</em></h2>
+        <a class="link-arrow" href="/perguntas-frequentes">Todas as perguntas <Icon name="arrow" /></a>
+      </div>
+      <div class="faq-list">
+        {faqs.map((f) => (
+          <details class="reveal">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="final">
+    <div class="container">
+      <div class="final-box reveal">
+        <h2>Sua pele não precisa de mais um produto. Precisa ser <em>entendida.</em></h2>
+        <p>Me chama no WhatsApp e me conta o que você está vivendo. Eu te explico como posso ajudar.</p>
+        <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Conversar com a Angélica</a>
+        <p class="signature">com gentileza, não com força</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .center { text-align: center; }
+  .center h2 { margin-inline: auto; }
+
+  /* HERO */
+  .hero { padding-block: clamp(2.5rem, 2rem + 4vw, 6rem) clamp(3rem, 2rem + 4vw, 6rem); }
+  .hero-grid { display: grid; gap: 3rem; align-items: center; }
+  .hero-copy h1 { max-width: 13ch; }
+  .hero-copy .lead { max-width: 36rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 2.5rem; }
+  .actions .btn { flex: 1 1 auto; }
+  .trust { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--linha); padding-top: 1.5rem; }
+  .trust li { font-size: .82rem; line-height: 1.4; color: var(--text-soft); }
+  .trust strong { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.15rem; color: var(--petroleo); }
+  .hero-art { max-width: 300px; width: 100%; justify-self: center; }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 4rem; }
+    .actions .btn { flex: 0 0 auto; }
+    .hero-art { max-width: 440px; }
+  }
+
+  /* CICLO */
+  .cycle { background: var(--areia); }
+  .cycle-grid { display: grid; gap: 1.5rem; }
+  .tried { list-style: none; padding: 0; margin: 1.8rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .tried li { font-size: .85rem; padding: .45rem 1rem; border-radius: var(--pill); border: 1px solid var(--linha); background: rgb(247 241 231 / .6); color: var(--text-soft); text-decoration: line-through; text-decoration-color: var(--terracota); }
+  @media (min-width: 900px) { .cycle-grid { grid-template-columns: .9fr 1.1fr; gap: 5rem; } }
+
+  /* DE DENTRO */
+  .inside { background: var(--petroleo); color: var(--brisa); }
+  .inside h2 { color: var(--espuma); }
+  .inside h2 em { color: var(--areia); }
+  .inside .lead { color: var(--salvia); font-family: var(--font-serif); font-style: italic; }
+  .eyebrow.light { color: var(--salvia); }
+  .inside-head { max-width: 40rem; }
+  .inside-grid { display: grid; gap: 1.2rem; margin-top: 2.5rem; }
+  .card { background: rgb(247 241 231 / .06); border: 1px solid rgb(168 184 170 / .25); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .card h3 { color: var(--espuma); }
+  .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .7rem; }
+  .card li { padding-left: 1.6rem; position: relative; }
+  .card li::before { content: ''; position: absolute; left: 0; top: .72em; width: .8rem; height: 1.5px; background: var(--terracota); }
+  .tag { display: inline-block; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--petroleo); background: var(--salvia); padding: .3rem .8rem; border-radius: var(--pill); margin-bottom: 1.2rem; }
+  .inside-note { margin: 2.5rem 0 0; font-family: var(--font-serif); font-size: var(--step-1); color: var(--espuma); max-width: 40rem; }
+  @media (min-width: 768px) { .inside-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* PROGRAMAS */
+  .program-grid { display: grid; gap: 1.2rem; margin-top: 2.5rem; }
+  .program { display: block; text-decoration: none; color: var(--grafite); border-radius: var(--radius-lg); padding: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); transition: transform .25s ease; }
+  .program:hover { transform: translateY(-4px); color: var(--grafite); }
+  .dsm { background: var(--terracota); }
+  .dsa { background: var(--salvia); }
+  .program .code { font-size: .85rem; font-weight: 500; letter-spacing: .2em; color: var(--grafite); opacity: .75; }
+  .program h3 { font-size: var(--step-2); font-style: italic; color: var(--grafite); margin: .4rem 0 1rem; }
+  .program p { max-width: 30rem; }
+  .more { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--grafite); border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+  .more :global(svg) { width: 18px; transition: transform .2s ease; }
+  .program:hover .more :global(svg) { transform: translateX(4px); }
+  @media (min-width: 768px) { .program-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* PASSOS */
+  .steps-sec { padding-top: 0; }
+  .steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 2rem; counter-reset: s; }
+  .steps li { border-top: 1px solid var(--linha); padding-top: 1.5rem; }
+  .steps .n { font-family: var(--font-serif); font-size: 2rem; color: var(--terracota-escura); opacity: .75; display: block; margin-bottom: .6rem; }
+  .steps p { color: var(--text-soft); font-size: .95rem; margin: 0; }
+  @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
+
+  /* SOBRE */
+  .about { background: var(--brisa); }
+  .about-grid { display: grid; gap: 3rem; align-items: center; }
+  .about-grid > div:first-child { max-width: 360px; width: 100%; justify-self: center; }
+  .creds { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: .5rem; }
+  .creds li { padding: .6rem 0; border-bottom: 1px solid rgb(79 116 113 / .2); font-size: .94rem; }
+  @media (min-width: 900px) { .about-grid { grid-template-columns: .8fr 1.2fr; gap: 5rem; } .about-grid > div:first-child { max-width: 420px; } }
+
+  .link-arrow { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; color: var(--petroleo); text-decoration: none; border-bottom: 1.5px solid var(--terracota); padding-bottom: 2px; }
+  .link-arrow :global(svg) { width: 18px; }
+
+  /* DEPOIMENTOS */
+  .quotes { display: grid; gap: 1.2rem; margin: 2.5rem 0; }
+  .quote { margin: 0; background: #fff8ee; border: 1px solid var(--linha); border-radius: var(--radius); padding: 2rem; }
+  .quote blockquote { margin: 0 0 1.2rem; font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; color: var(--grafite); }
+  .quote figcaption { font-size: .82rem; color: var(--text-soft); letter-spacing: .04em; }
+  @media (min-width: 900px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+
+  /* FAQ */
+  .faq { padding-top: 0; }
+  .faq-grid { display: grid; gap: 2rem; }
+  .faq-list details { border-bottom: 1px solid var(--linha); }
+  .faq-list summary { cursor: pointer; list-style: none; padding: 1.3rem 2.5rem 1.3rem 0; position: relative; font-family: var(--font-serif); font-size: var(--step-1); color: var(--petroleo); }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-family: var(--font-sans); font-weight: 400; font-size: 1.6rem; color: var(--terracota-escura); transition: transform .2s ease; }
+  .faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq-list p { color: var(--text-soft); padding-bottom: 1.3rem; margin: 0; }
+  @media (min-width: 900px) { .faq-grid { grid-template-columns: .8fr 1.2fr; gap: 5rem; } }
+
+  /* CTA FINAL */
+  .final { padding-bottom: var(--section); }
+  .final-box { background: var(--petroleo); color: var(--brisa); border-radius: var(--radius-lg); padding: clamp(2.5rem, 1.5rem + 5vw, 5rem) clamp(1.5rem, 1rem + 4vw, 5rem); text-align: center; }
+  .final-box h2 { color: var(--espuma); max-width: 22ch; margin-inline: auto; }
+  .final-box h2 em { color: var(--areia); }
+  .final-box p { max-width: 34rem; margin: 0 auto 2rem; }
+  .final-box .signature { color: var(--salvia); margin: 1.8rem auto 0; }
+</style>

@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, programs } from '../data/site';
+import { waLink } from '../lib/wa';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <Logo light />
+      <p class="tag">com gentileza, não com força</p>
+      <p class="small">{site.role} · {site.crn}<br />{site.city} ({site.state}) e online para todo o Brasil</p>
+    </div>
+
+    <nav aria-label="Acompanhamentos">
+      <h2>Acompanhamentos</h2>
+      <ul>
+        <li><a href={programs.dsm.href}>{programs.dsm.name}</a></li>
+        <li><a href={programs.dsa.href}>{programs.dsa.name}</a></li>
+        <li><a href="/resultados">Resultados</a></li>
+        <li><a href="/perguntas-frequentes">Perguntas frequentes</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Site">
+      <h2>Site</h2>
+      <ul>
+        <li><a href="/sobre">Sobre a Angélica</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/contato">Contato</a></li>
+        <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2>Fale comigo</h2>
+      <ul class="contact">
+        <li><a href={waLink()} target="_blank" rel="noopener" data-cta="whatsapp-rodape"><Icon name="whatsapp" /> {site.whatsappDisplay}</a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> {site.instagramHandle}</a></li>
+        <li><span><Icon name="pin" /> {site.address}<br />{site.city} · {site.state}</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container legal">
+    <p>© {year} {site.name}. Conteúdo informativo, que não substitui uma consulta individual. Resultados variam de pessoa para pessoa.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--petroleo); color: var(--brisa); padding-block: 4rem 2rem; font-size: .94rem; }
+  .grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 768px) { .grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+  h2 { font-family: var(--font-sans); font-size: .75rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--salvia); margin-bottom: 1rem; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+  a { color: var(--espuma); text-decoration: none; }
+  a:hover { color: var(--areia); text-decoration: underline; }
+  .tag { font-family: var(--font-serif); font-style: italic; color: var(--areia); margin-top: 1rem; font-size: 1.1rem; }
+  .small { color: var(--salvia); font-size: .88rem; }
+  .contact a, .contact span { display: inline-flex; gap: .6rem; align-items: flex-start; }
+  .contact :global(svg) { width: 18px; height: 18px; margin-top: .25rem; flex: none; }
+  .legal { border-top: 1px solid rgb(168 184 170 / .3); margin-top: 3rem; padding-top: 1.5rem; }
+  .legal p { font-size: .8rem; color: var(--salvia); margin: 0; padding-right: 4.5rem; }
+</style>

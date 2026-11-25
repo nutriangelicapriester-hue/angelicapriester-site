@@ -1,0 +1,15 @@
+---
+// Provisório até chegar o arquivo oficial do logo.
+const { light = false } = Astro.props;
+---
+<span class:list={['logo', { light }]}>
+  <span class="logo-name">Angélica Priester</span>
+  <span class="logo-sub">Nutrição + Estética</span>
+</span>
+<style>
+  .logo { display: inline-flex; flex-direction: column; line-height: 1.1; }
+  .logo-name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; color: var(--petroleo); }
+  .logo-sub { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--mar); margin-top: .2rem; }
+  .light .logo-name { color: var(--espuma); }
+  .light .logo-sub { color: var(--salvia); }
+</style>
