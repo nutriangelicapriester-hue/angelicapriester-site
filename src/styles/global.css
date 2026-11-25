@@ -136,3 +136,37 @@ a:hover { color: var(--accent-text); }
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Padrões editoriais compartilhados ---------- */
+  .narrow { max-width: 44rem; }
+  .center { text-align: center; }
+  .center .mark { margin-inline: auto; }
+  .center .sub { margin-inline: auto; }
+  .head { max-width: 40rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
+  .code { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--text-soft); margin: -.2rem 0 1rem; }
+
+  /* LISTAS NUMERADAS (estilo editorial) */
+  .numbered { display: grid; gap: 2.8rem; }
+  .item { display: grid; grid-template-columns: auto 1fr; gap: 1.2rem; align-items: start; }
+  .num { font-family: var(--font-serif); font-size: clamp(2.2rem, 1.8rem + 1.2vw, 2.9rem); line-height: 1; color: var(--terracota); opacity: .7; }
+  .item h3 { font-size: var(--step-2); margin-bottom: .35rem; }
+  .item h3 em { color: var(--petroleo); }
+  .item p { color: var(--text-soft); }
+  @media (min-width: 768px) {
+    .two { grid-template-columns: 1fr 1fr; gap: 3rem 4.5rem; }
+    .four { grid-template-columns: 1fr 1fr; gap: 3rem 4.5rem; }
+  }
+  @media (min-width: 1080px) {
+    .four { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
+    .four .item { grid-template-columns: 1fr; gap: .8rem; }
+    .four .item h3 { font-size: var(--step-1); }
+  }
+
+  /* FAIXA ESCURA */
+  .band { background: var(--petroleo); color: var(--on-dark-soft); padding-block: clamp(5rem, 4rem + 5vw, 8rem); }
+  .band h2 { color: var(--espuma); }
+  .band h2 em { color: var(--espuma); }
+  .band p { margin-bottom: 2rem; }
+
+  .light-link { color: var(--espuma); }
+  .light-link:hover { color: var(--espuma); opacity: .8; }

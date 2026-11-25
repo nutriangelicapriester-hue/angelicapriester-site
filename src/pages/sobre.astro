@@ -1,0 +1,171 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Mark from '../components/Mark.astro';
+import { site } from '../data/site';
+import { waLink } from '../lib/wa';
+import consultorio from '../assets/fotos/angelica-consultorio.jpg';
+import oculos from '../assets/fotos/angelica-oculos.jpg';
+
+const msg = 'Olá, Angélica! Li sobre você no site e quero conversar sobre a minha pele.';
+
+const formacao = [
+  { n: '01', t: 'Nutrição', s: 'Graduação', d: 'A base para olhar o que acontece por dentro: alimentação, intestino, inflamação e hormônios.' },
+  { n: '02', t: 'Estética e Cosmetologia', s: 'Graduação', d: 'A base para cuidar da pele por fora: avaliação, ativos, procedimentos e rotina de cuidados.' },
+  { n: '03', t: 'Personalização de skincare', s: 'Especialização', d: 'Para montar rotinas que fazem sentido para a sua pele, e não para a pele “média” de um rótulo.' },
+  { n: '04', t: 'Saúde intestinal', s: 'Especialização', d: 'Porque o intestino conversa com a pele o tempo todo, e muitas vezes é ali que a investigação começa.' },
+  { n: '05', t: 'Comportamento alimentar', s: 'Especialização', d: 'Porque mudar a alimentação não é só trocar alimentos. É entender a sua relação com a comida, sem culpa.' },
+];
+
+const valores = [
+  { n: '01', t: 'Ciência antes de tendência', d: 'Cada orientação tem um porquê. Se não há evidência, eu te digo. Se a resposta é “depende”, eu te explico do que depende.' },
+  { n: '02', t: 'A sua rotina é o ponto de partida', d: 'Não adianta um plano perfeito que não cabe na sua vida. A gente constrói o possível e ajusta no caminho.' },
+  { n: '03', t: 'Sem julgamento', d: 'Você não precisa chegar com a pele, a alimentação ou os hábitos “em dia”. Pode chegar como está.' },
+];
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `Sobre ${site.name}`,
+    url: `${site.url}/sobre`,
+    mainEntity: { '@id': `${site.url}/#angelica` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Sobre', item: `${site.url}/sobre` },
+    ],
+  },
+];
+---
+<Base
+  title="Sobre Angélica Priester | Nutricionista e Esteticista"
+  description={`Conheça Angélica Priester, nutricionista (${site.crn}) e esteticista com ${site.years} anos de experiência no cuidado da pele com melasma e acne, de dentro para fora.`}
+  waMessage={msg}
+  jsonLd={ld}
+>
+  <!-- ABERTURA -->
+  <section class="section intro">
+    <div class="container intro-grid">
+      <div class="reveal">
+        <span class="kicker">Sobre mim</span>
+        <h1>Oi, eu sou a <em>Angélica.</em></h1>
+        <p class="lead">Nutricionista e esteticista. Há {site.years} anos eu ajudo mulheres a entender o que a pele está tentando dizer, e a cuidar dela de dentro e de fora.</p>
+        <p class="sub">Sou daquelas que leem o artigo inteiro, não só o resumo. Gosto de entender o mecanismo, de ligar os pontos entre o que você come, como você vive e o que aparece no espelho. É isso que eu levo para cada atendimento.</p>
+        <span class="code">Nutricionista {site.crn}</span>
+      </div>
+      <div class="intro-photo reveal">
+        <Image src={consultorio} alt="Angélica Priester no consultório, com os diplomas na parede ao fundo" widths={[400, 600, 800, 1000]} sizes="(min-width: 900px) 460px, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section class="band">
+    <div class="container narrow center reveal">
+      <Mark />
+      <h2>Eu não acredito em tratar a pele <em>com força.</em></h2>
+      <p>Ácidos demais, rotinas de dez passos, dietas que cortam tudo, promessas de pele perfeita em trinta dias. A pele responde mal à guerra. Ela melhora quando é compreendida: quando a gente descobre o que está desequilibrado e cuida disso com constância.</p>
+      <p class="signature">com gentileza, não com força</p>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="section">
+    <div class="container story">
+      <div class="story-photo reveal">
+        <Image src={oculos} alt="Angélica Priester de óculos, sorrindo" widths={[360, 540, 720]} sizes="(min-width: 900px) 380px, 100vw" />
+      </div>
+      <div class="reveal">
+        <Mark variant="sun" />
+        <h2>Como eu <em>cheguei aqui</em></h2>
+        <p class="sub todo">[Aqui entra a sua história, nas suas palavras: por que escolheu nutrição e estética, quando a pele virou o seu foco e o que te fez juntar as duas formações. Assim que você me mandar, eu escrevo este trecho.]</p>
+        <p class="sub">Com o tempo, ficou claro para mim que tratar só por fora ou só por dentro deixava o trabalho pela metade. Por isso eu juntei as duas formações num atendimento só. Hoje atendo em {site.city} ({site.state}) e online, para mulheres de todo o Brasil.</p>
+        <p class="sub">Fora do consultório, sou uma pessoa simples: gosto de praia, de gente de verdade e de conversa franca. Tenho tatuagem, estilo próprio e nenhuma vontade de parecer alguém que eu não sou. Acho que é por isso que as pacientes se sentem à vontade comigo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO -->
+  <section class="section alt">
+    <div class="container">
+      <div class="head reveal">
+        <Mark />
+        <h2>Formação</h2>
+        <p class="sub">Duas graduações e especializações escolhidas a dedo para cuidar da pele por completo.</p>
+      </div>
+      <div class="numbered two">
+        {formacao.map((f) => (
+          <article class="item reveal">
+            <span class="num">{f.n}</span>
+            <div>
+              <h3><em>{f.t}</em></h3>
+              <span class="code">{f.s}</span>
+              <p>{f.d}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO EU ATENDO -->
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <Mark variant="sun" />
+        <h2>Como eu <em>atendo</em></h2>
+      </div>
+      <div class="numbered three">
+        {valores.map((v) => (
+          <article class="item reveal">
+            <span class="num">{v.n}</span>
+            <div>
+              <h3><em>{v.t}</em></h3>
+              <p>{v.d}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="section alt closing">
+    <div class="container narrow center reveal">
+      <Mark variant="sun" />
+      <h2>Vamos <em>conversar?</em></h2>
+      <p class="sub">Me conta o que você está vivendo com a sua pele. Eu te explico como funcionam os acompanhamentos.</p>
+      <div class="closing-actions">
+        <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Agendar uma conversa</a>
+        <a class="more" href="/acompanhamentos">Ver acompanhamentos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .intro-grid { display: grid; gap: 3rem; align-items: center; }
+  .lead { font-family: var(--font-serif); font-size: var(--step-1); line-height: 1.55; color: var(--petroleo); }
+  .intro-photo :global(img), .story-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .intro-photo :global(img) { object-position: 50% 22%; }
+  .story-photo :global(img) { object-position: 50% 30%; }
+  @media (min-width: 900px) { .intro-grid { grid-template-columns: 1.05fr .95fr; gap: 6rem; } }
+
+  .band p { max-width: 38rem; margin-inline: auto; }
+  .signature { font-family: var(--font-serif); font-style: italic; color: var(--espuma); margin: 2rem auto 0; font-size: 1.15rem; }
+
+  .story { display: grid; gap: 3rem; align-items: center; }
+  .story-photo { max-width: 420px; }
+  .todo { background: rgb(200 135 97 / .12); border-left: 2px solid var(--terracota); padding: .8rem 1rem; font-style: italic; }
+  @media (min-width: 900px) { .story { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+
+  @media (min-width: 1000px) { .three { grid-template-columns: repeat(3, 1fr); gap: 3rem; } .three .item { grid-template-columns: 1fr; gap: .8rem; } .three .item h3 { font-size: var(--step-1); } }
+
+  .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem 2rem; margin-top: 2rem; }
+</style>
