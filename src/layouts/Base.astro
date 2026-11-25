@@ -1,6 +1,7 @@
 ---
 import '@fontsource-variable/lora/wght.css';
 import '@fontsource-variable/lora/wght-italic.css';
+import '@fontsource/poppins/300.css';
 import '@fontsource/poppins/400.css';
 import '@fontsource/poppins/500.css';
 import '../styles/global.css';
@@ -16,9 +17,10 @@ interface Props {
   jsonLd?: Record<string, unknown>[];
   waMessage?: string;
   noindex?: boolean;
+  overlayHeader?: boolean;
 }
 
-const { title, description, image = '/og-default.jpg', jsonLd = [], waMessage, noindex = false } = Astro.props;
+const { title, description, image = '/og-default.jpg', jsonLd = [], waMessage, noindex = false, overlayHeader = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', site.url).href;
 const ogImage = new URL(image, site.url).href;
 
@@ -79,7 +81,7 @@ const baseLd = [
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-    <Header waMessage={waMessage} />
+    <Header waMessage={waMessage} overlay={overlayHeader} />
     <main id="conteudo">
       <slot />
     </main>

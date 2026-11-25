@@ -1,43 +1,42 @@
 /* ==========================================================
-   Angélica Priester — tokens da identidade visual
+   Angélica Priester — identidade (3 cores base)
+   Espuma (fundo) · Petróleo (texto/escuro) · Terracota (destaque)
    ========================================================== */
 :root {
-  /* Paleta oficial */
+  /* Base */
   --espuma: #f7f1e7;
-  --areia: #e9ddc9;
-  --brisa: #dce8e9;
-  --salvia: #a8b8aa;
-  --mar: #4f7471;
+  --espuma-2: #efe6d8; /* variação do fundo (tom de areia) */
   --petroleo: #244c4a;
   --terracota: #c88761;
-  --terracota-escura: #9a5b3a;
-  --grafite: #343b32;
-  --grafite-suave: #565d54;
-  --linha: #d6c9b2;
+  --terracota-escura: #9a5b3a; /* terracota para TEXTO (contraste AA) */
 
   /* Papéis */
   --bg: var(--espuma);
-  --text: var(--grafite);
-  --text-soft: var(--grafite-suave);
-  --accent-text: var(--terracota-escura); /* terracota clara só em fundos/decoração (contraste) */
+  --bg-alt: var(--espuma-2);
+  --text: var(--petroleo);
+  --text-soft: rgb(36 76 74 / 0.84);
+  --line: rgb(36 76 74 / 0.16);
+  --accent: var(--terracota);
+  --accent-text: var(--terracota-escura);
+  --on-dark: var(--espuma);
+  --on-dark-soft: rgb(247 241 231 / 0.75);
 
   /* Tipografia */
   --font-serif: 'Lora Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
-  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --step-3: clamp(1.9rem, 1.55rem + 1.7vw, 2.9rem);
-  --step-4: clamp(2.3rem, 1.8rem + 2.6vw, 3.9rem);
+  --step--1: 0.8rem;
+  --step-0: clamp(0.95rem, 0.92rem + 0.15vw, 1rem);
+  --step-1: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.8vw, 1.9rem);
+  --step-3: clamp(1.9rem, 1.5rem + 1.8vw, 3rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.8vw, 3.9rem);
 
   /* Espaço e forma */
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --section: clamp(4rem, 3rem + 5vw, 7.5rem);
-  --max: 1180px;
-  --radius: 22px;
-  --radius-lg: 32px;
+  --section: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --max: 1120px;
+  --radius: 6px;
   --pill: 999px;
 }
 
@@ -54,85 +53,86 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--step-0);
-  line-height: 1.7;
-  font-weight: 400;
+  font-weight: 300;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 img, svg { display: block; max-width: 100%; height: auto; }
+strong { font-weight: 500; }
 
 h1, h2, h3 {
   font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.15;
+  font-weight: 400;
+  line-height: 1.12;
   color: var(--petroleo);
-  margin: 0 0 0.6em;
+  margin: 0 0 0.5em;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 h1 { font-size: var(--step-4); }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-1); line-height: 1.3; }
-h1 em, h2 em, h3 em { font-style: italic; color: var(--accent-text); }
+h1 em, h2 em, h3 em { font-style: italic; }
+h2 em, h3 em { color: var(--accent-text); }
 p { margin: 0 0 1em; text-wrap: pretty; }
 
-a { color: var(--petroleo); text-underline-offset: 3px; }
-a:hover { color: var(--terracota-escura); }
+a { color: var(--petroleo); text-underline-offset: 4px; }
+a:hover { color: var(--accent-text); }
 
-:focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--terracota); outline-offset: 3px; border-radius: 4px; }
 
 .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .section { padding-block: var(--section); }
+.alt { background: var(--bg-alt); }
 
-.eyebrow {
-  display: inline-block;
-  font-family: var(--font-sans);
+.kicker {
+  display: block;
   font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-weight: 400;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--mar);
-  margin-bottom: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 1.2rem;
 }
+.sub { color: var(--text-soft); max-width: 36rem; }
 
-.lead { font-size: var(--step-1); line-height: 1.6; color: var(--text-soft); }
+/* Link sublinhado (padrão de CTA secundário) */
+.more {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .9rem; font-weight: 400; color: var(--petroleo);
+  text-decoration: none; padding-bottom: 3px;
+  border-bottom: 1px solid currentColor;
+  transition: color .2s ease, gap .2s ease;
+}
+.more:hover { color: var(--accent-text); gap: .7rem; }
+.more svg { width: 18px; height: 18px; }
 
 /* Botões */
 .btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  min-height: 52px;
-  padding: 0.85rem 1.8rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 50px; padding: .8rem 1.7rem;
   border-radius: var(--pill);
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 1rem;
-  line-height: 1.2;
-  text-decoration: none;
-  border: 1.5px solid transparent;
-  transition: background-color .2s ease, color .2s ease, transform .2s ease, border-color .2s ease;
+  font-family: var(--font-sans); font-weight: 400; font-size: .95rem; line-height: 1.2;
+  text-decoration: none; border: 1px solid transparent;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
   cursor: pointer;
 }
-.btn:hover { transform: translateY(-1px); }
+.btn svg { width: 19px; height: 19px; flex: none; }
 .btn-primary { background: var(--petroleo); color: var(--espuma); }
-.btn-primary:hover { background: var(--mar); color: var(--espuma); }
+.btn-primary:hover { background: #1b3a38; color: var(--espuma); }
 .btn-light { background: var(--espuma); color: var(--petroleo); }
-.btn-light:hover { background: var(--areia); color: var(--petroleo); }
-.btn-ghost { border-color: var(--petroleo); color: var(--petroleo); background: transparent; }
-.btn-ghost:hover { background: var(--petroleo); color: var(--espuma); }
-.btn svg { width: 20px; height: 20px; flex: none; }
-
-.signature { font-family: var(--font-serif); font-style: italic; color: var(--text-soft); }
+.btn-light:hover { background: #fff; color: var(--petroleo); }
+.btn-outline-light { border-color: rgb(247 241 231 / .6); color: var(--espuma); }
+.btn-outline-light:hover { background: var(--espuma); color: var(--petroleo); }
 
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Revelar ao rolar (progressivo: sem JS, tudo visível) */
-.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+/* Revelar ao rolar (sem JS, tudo visível) */
+.js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
