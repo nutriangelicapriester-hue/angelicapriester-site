@@ -2,29 +2,35 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Mark from '../components/Mark.astro';
+import Doodle from '../components/Doodle.astro';
+import WaveEdge from '../components/WaveEdge.astro';
 import { site, programs } from '../data/site';
 import { waLink } from '../lib/wa';
 import varanda from '../assets/fotos/angelica-varanda.jpg';
 import retrato from '../assets/fotos/angelica-retrato.jpg';
+import consultorio from '../assets/fotos/angelica-consultorio.jpg';
+import oculos from '../assets/fotos/angelica-oculos.jpg';
+import varanda2 from '../assets/fotos/angelica-varanda-2.jpg';
 
-const msg = 'Olá, Angélica! Vim pelo site e quero entender o que está acontecendo com a minha pele.';
+const msg = 'Oi, Ange! Vim pelo site e quero entender o que está acontecendo com a minha pele.';
 
-const programList = [
-  { ...programs.dsm, n: '01', d: 'Para quem convive com manchas que clareiam e voltam. Um acompanhamento para entender os gatilhos do seu melasma e manter a pele sob controle a longo prazo.' },
-  { ...programs.dsa, n: '02', d: 'Para a acne adulta que insiste em voltar. Investigamos o que está alimentando as inflamações e montamos um cuidado de dentro e de fora para a sua pele.' },
-];
-
-const method = [
-  { n: '01', t: 'De dentro', s: 'Nutrição', d: 'Saúde intestinal, inflamação, equilíbrio hormonal, os nutrientes que a pele usa para se reparar e a sua relação com a comida, sem terrorismo nutricional.' },
-  { n: '02', t: 'De fora', s: 'Estética', d: 'Um skincare personalizado, sem excesso de produtos: cuidado com a barreira da pele, fotoproteção que funciona no seu dia a dia e ativos escolhidos com base em evidência.' },
-];
+// cores das seções (para as ondas)
+const ESPUMA = '#f7f1e7';
+const AREIA = '#efe6d8';
+const MAR = '#244c4a';
 
 const steps = [
-  { n: '01', t: 'A gente conversa', d: 'Você me chama no WhatsApp, me conta o que está vivendo com a pele e eu explico como funciona o acompanhamento.' },
-  { n: '02', t: 'Investigação', d: 'Na consulta eu olho para a pele e para você: alimentação, intestino, ciclo, sono, estresse, exames e a rotina de cuidados que você já usa.' },
-  { n: '03', t: 'Plano de dentro e de fora', d: 'Você sai com uma estratégia alimentar e um skincare personalizado, pensados juntos, que cabem na sua rotina.' },
-  { n: '04', t: 'Acompanhamento de perto', d: 'Retornos para ajustar o que for preciso e suporte pelo WhatsApp entre as consultas.' },
+  { n: '1', t: 'A gente conversa', d: 'Você me chama no WhatsApp, me conta o que está vivendo com a pele e eu explico como funciona o acompanhamento.' },
+  { n: '2', t: 'Investigação', d: 'Na consulta eu olho para a pele e para você: alimentação, intestino, ciclo, sono, estresse, exames e a rotina de cuidados que você já usa.' },
+  { n: '3', t: 'Plano de dentro e de fora', d: 'Você sai com uma estratégia alimentar e um skincare personalizado, pensados juntos, que cabem na sua rotina.' },
+  { n: '4', t: 'Acompanhamento de perto', d: 'Retornos para ajustar o que for preciso e suporte pelo WhatsApp entre as consultas.' },
+];
+
+// Temas reais do "Nutri Ange te explica!" — viram posts do blog
+const episodes = [
+  { ep: 'EP #1', img: consultorio, title: ['seu melasma ', 'odeia', ' procedimentos que descamam'], href: '/blog' },
+  { ep: 'EP #2', img: varanda2, title: ['melasma e ', 'ferro', '/ferritina'], href: '/blog' },
+  { ep: 'EP #3', img: oculos, title: ['e o final de ', 'semana', '?'], href: '/blog' },
 ];
 
 const faqs = [
@@ -38,156 +44,206 @@ const faqs = [
   title="Angélica Priester | Nutricionista e Esteticista para Melasma e Acne"
   description="Tratamento de melasma e acne de dentro para fora: nutrição e skincare personalizado com a nutricionista e esteticista Angélica Priester. Francisco Beltrão (PR) e online."
   waMessage={msg}
-  overlayHeader
 >
-  <!-- HERO: foto em tela cheia, texto por cima -->
+  <!-- ABERTURA -->
   <section class="hero">
-    <Image class="hero-img" src={varanda} alt="Angélica Priester na varanda, sorrindo, com o braço tatuado apoiado no parapeito" widths={[480, 768, 1080, 1440, 1500]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <span class="kicker light">Nutrição + Estética · Melasma e acne</span>
-        <h1>Sua pele precisa ser <em>compreendida</em>, não combatida.</h1>
-        <p>Sou Angélica Priester, nutricionista e esteticista. Ajudo mulheres com melasma e acne a cuidar da pele de dentro, com alimentação, e de fora, com skincare personalizado.</p>
-        <div class="actions">
-          <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
-          <a class="more light-link" href="#acompanhamentos">Ver acompanhamentos</a>
+    <div class="photo">
+      <Image src={varanda} alt="Angélica Priester sorrindo na varanda, com o braço tatuado apoiado no parapeito" widths={[480, 768, 1080, 1500]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <span class="hand photo-note">essa sou eu ☀<Doodle name="arrow-down" class="photo-arrow" /></span>
+      <div class="photo-wave"><WaveEdge color={ESPUMA} /></div>
+    </div>
+    <div class="container hero-grid">
+      <div>
+        <span class="hand hello">oi, maravilhosa!</span>
+        <h1>Sua pele precisa ser <em class="grifo">compreendida</em>, não combatida.</h1>
+      </div>
+      <div>
+        <p class="lead">Eu sou a Angélica, mas pode me chamar de Ange. Sou nutricionista e esteticista e cuido de mulheres com melasma e acne de dentro, com alimentação, e de fora, com skincare feito para a sua pele.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
+          <span class="hand cta-note"><Doodle name="arrow" class="cta-arrow" />quem responde sou eu, viu?</span>
         </div>
         <p class="reg">Nutricionista {site.crn} · {site.years} anos de experiência · Online e em {site.city}</p>
       </div>
     </div>
   </section>
 
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+
   <!-- O CICLO -->
-  <section class="section">
-    <div class="container narrow center reveal">
-      <Mark />
-      <h2>Melhora, piora, <em>melhora de novo.</em></h2>
-      <p class="sub">Ácido novo, sabonete novo, o protocolo que deu certo para a amiga. Por algumas semanas a pele responde. Depois a mancha volta, as espinhas voltam, e fica a sensação de que você fez alguma coisa errada.</p>
-      <p class="sub">Você não fez. Na maioria das vezes o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele. Tratar só um lado costuma dar um alívio que não dura.</p>
+  <section class="section sand">
+    <div class="container cycle">
+      <div class="reveal">
+        <span class="hand side">você já tentou... <Doodle name="shell" class="mini" /></span>
+        <ul class="tried">
+          <li>ácido novo todo mês</li>
+          <li>sabonete “para pele oleosa”</li>
+          <li>o protocolo da amiga</li>
+          <li>dieta cortando tudo</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h2>Melhora, piora, <em>melhora de novo.</em></h2>
+        <p class="sub">Por algumas semanas a pele responde. Depois a mancha volta, as espinhas voltam, e fica a sensação de que você fez alguma coisa errada.</p>
+        <p class="sub">Você não fez. Na maioria das vezes, o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele.</p>
+        <div class="note">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="hand">nota da Ange:</span>
+          <p>tratar só por fora ou só por dentro costuma dar um alívio que não dura. Por isso eu cuido das duas frentes juntas.</p>
+        </div>
+      </div>
     </div>
   </section>
+
+  <WaveEdge color={MAR} bg={AREIA} />
+
+  <!-- DE DENTRO PARA FORA (o mar) -->
+  <section class="section sea">
+    <div class="container">
+      <div class="head reveal">
+        <Doodle name="wave" class="sea-wave" />
+        <h2>Por que <em>de dentro para fora</em></h2>
+        <p class="sub light">A pele é a superfície. A saúde, as profundezas.</p>
+      </div>
+      <div class="numbered two">
+        <article class="item reveal">
+          <span class="num hand">1</span>
+          <div><h3><em>De dentro</em></h3><span class="code light">Nutrição</span><p>Intestino, inflamação, hormônios, os nutrientes que a pele usa para se reparar e a sua relação com a comida, sem terrorismo nutricional.</p></div>
+        </article>
+        <article class="item reveal">
+          <span class="num hand">2</span>
+          <div><h3><em>De fora</em></h3><span class="code light">Estética</span><p>Skincare personalizado e sem excesso, cuidado com a barreira da pele e fotoproteção que funciona no seu dia a dia.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <WaveEdge color={MAR} bg={ESPUMA} flip />
 
   <!-- ACOMPANHAMENTOS -->
-  <section class="section alt" id="acompanhamentos">
+  <section class="section" id="acompanhamentos">
     <div class="container">
       <div class="head reveal">
-        <Mark variant="sun" />
+        <span class="hand side">por onde começar?</span>
         <h2>Acompanhamentos</h2>
-        <p class="sub">Dois caminhos, o mesmo cuidado: entender a causa e tratar a pele de dentro e de fora.</p>
       </div>
-      <div class="numbered two">
-        {programList.map((p) => (
-          <article class="item reveal">
-            <span class="num">{p.n}</span>
-            <div>
-              <h3><em>{p.name}</em></h3>
-              <span class="code">{p.code}</span>
-              <p>{p.d}</p>
-              <a class="more" href={p.href}>Saber mais</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- MÉTODO -->
-  <section class="section">
-    <div class="container">
-      <div class="head reveal">
-        <Mark />
-        <h2>Por que <em>de dentro para fora</em></h2>
-        <p class="sub">A pele é a superfície. A saúde, as profundezas. Com a dupla formação, eu cuido das duas frentes ao mesmo tempo, e você não precisa juntar a orientação de várias pessoas torcendo para que combinem.</p>
-      </div>
-      <div class="numbered two">
-        {method.map((m) => (
-          <article class="item reveal">
-            <span class="num">{m.n}</span>
-            <div>
-              <h3><em>{m.t}</em></h3>
-              <span class="code">{m.s}</span>
-              <p>{m.d}</p>
-            </div>
-          </article>
-        ))}
+      <div class="programs">
+        <a class="program reveal" href={programs.dsm.href}>
+          <span class="code">{programs.dsm.code}</span>
+          <h3><em>{programs.dsm.name}</em></h3>
+          <p>Para manchas que clareiam e voltam. Entender os gatilhos do seu melasma e manter a pele sob controle a longo prazo.</p>
+          <span class="more">Saber mais</span>
+        </a>
+        <a class="program reveal" href={programs.dsa.href}>
+          <span class="code">{programs.dsa.code}</span>
+          <h3><em>{programs.dsa.name}</em></h3>
+          <p>Para a acne adulta que insiste em voltar. Descobrir o que alimenta as inflamações e cuidar de dentro e de fora.</p>
+          <span class="more">Saber mais</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- SOBRE -->
-  <section class="section alt">
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+
+  <!-- SOBRE (frase dela no Instagram) -->
+  <section class="section sand">
     <div class="container about">
-      <div class="about-photo reveal">
-        <Image src={retrato} alt="Angélica Priester, nutricionista e esteticista, com a mão no queixo" widths={[400, 600, 800, 1000]} sizes="(min-width: 900px) 440px, 100vw" />
+      <div class="about-art reveal">
+        <figure class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <Image src={retrato} alt="Angélica Priester com a mão no queixo, sorrindo" widths={[360, 540, 720]} sizes="(min-width: 900px) 380px, 80vw" />
+          <figcaption>prazer, Ange ♡</figcaption>
+        </figure>
+        <Doodle name="sun" class="about-sun" />
       </div>
-      <div class="about-text reveal">
-        <Mark variant="sun" />
-        <h2>Sobre <em>mim</em></h2>
-        <span class="code">Nutricionista · Esteticista · {site.crn}</span>
-        <p>Sou formada em Nutrição e em Estética e Cosmetologia, com especializações em personalização de skincare, saúde intestinal e comportamento alimentar. Há {site.years} anos me dedico a entender por que a pele de cada mulher reage do jeito que reage.</p>
-        <p>Sou nerd de pele, com orgulho: estudo muito, vou atrás da evidência científica e não me contento com a resposta pronta. Fora do consultório, gosto de coisas simples: praia, gente de verdade, conversa franca. É assim que eu atendo também.</p>
-        <a class="more" href="/sobre">Saber mais</a>
+      <div class="reveal">
+        <h2>Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
+        <p class="sub">Sou formada em Nutrição e em Estética e Cosmetologia, com especializações em skincare personalizado, saúde intestinal e comportamento alimentar. Há {site.years} anos estudo a pele com lupa (e com muito artigo científico).</p>
+        <p class="sub">Fora do consultório? Natureza, praia, um livro bom, trabalhos manuais e o meu Fusca. Já viajei de moto pilotando, hoje prefiro a vibe dos carros antigos.</p>
+        <ul class="likes" aria-label="Coisas que a Ange ama">
+          <li><Doodle name="wave" /> praia</li>
+          <li><Doodle name="star" /> leitura</li>
+          <li><Doodle name="heart" /> artesanato</li>
+          <li><Doodle name="fusca" /> Fusca</li>
+        </ul>
+        <a class="more" href="/sobre">Conhecer minha história</a>
       </div>
     </div>
   </section>
 
-  <!-- FAIXA ESCURA -->
-  <section class="band">
-    <div class="container narrow center reveal">
-      <Mark light />
-      <h2>Sua pele não precisa de mais um produto. Precisa ser <em>entendida.</em></h2>
-      <p>Me conta o que você está vivendo. Eu te explico como posso ajudar.</p>
-      <a class="more light-link" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-faixa"><Icon name="whatsapp" /> Conversar no WhatsApp</a>
-    </div>
-  </section>
+  <WaveEdge color={AREIA} bg={ESPUMA} flip />
 
   <!-- COMO FUNCIONA -->
   <section class="section">
     <div class="container">
       <div class="head reveal">
-        <Mark />
+        <span class="hand side">sem pressa, sem receita pronta</span>
         <h2>Como <em>funciona</em></h2>
-        <p class="sub">Do primeiro contato ao acompanhamento, sem pressa e sem receita pronta.</p>
       </div>
-      <div class="numbered four">
+      <ol class="steps">
         {steps.map((s) => (
-          <article class="item reveal">
-            <span class="num">{s.n}</span>
-            <div>
-              <h3><em>{s.t}</em></h3>
-              <p>{s.d}</p>
-            </div>
-          </article>
+          <li class="reveal">
+            <span class="hand step-n">{s.n}</span>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- DEPOIMENTOS -->
-  <section class="section alt">
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+
+  <!-- DEPOIMENTOS: cartões-postais -->
+  <section class="section sand">
     <div class="container">
-      <div class="head reveal">
-        <Mark variant="sun" />
+      <div class="head center reveal">
+        <span class="hand side">recadinhos de quem já passou por aqui</span>
         <h2>Depoimentos</h2>
-        <p class="sub">A experiência de quem já passou por um dos acompanhamentos.</p>
       </div>
-      <div class="quotes">
-        {[1, 2, 3].map(() => (
-          <figure class="quote reveal">
-            <blockquote>“[Depoimento real de paciente, aguardando envio]”</blockquote>
-            <figcaption><strong>Nome da paciente</strong><span>Acompanhamento</span></figcaption>
+      <div class="cards">
+        {[0, 1, 2].map((i) => (
+          <figure class="postcard reveal" style={`transform: rotate(${[-1.5, 1, -0.5][i]}deg)`}>
+            <span class="stamp"><Doodle name="sun" />{site.city}<br />PR</span>
+            <blockquote>[Depoimento real de paciente, aguardando envio]</blockquote>
+            <figcaption class="from">— nome da paciente</figcaption>
+            {i === 1 && <span class="sticker">arrasou!</span>}
           </figure>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
+  <WaveEdge color={AREIA} bg={ESPUMA} flip />
+
+  <!-- NUTRI ANGE TE EXPLICA (blog) -->
   <section class="section">
+    <div class="container">
+      <div class="explica-head reveal">
+        <div>
+          <p class="retro explica-title">✦ Nutri Ange<br />te explica! ✦</p>
+          <p class="sub">Ciência da pele explicada sem enrolação. Episódio novo toda semana.</p>
+        </div>
+        <a class="more" href="/blog">Ver todos os episódios</a>
+      </div>
+      <div class="reels">
+        {episodes.map((e) => (
+          <a class="reel reveal" href={e.href}>
+            <Image src={e.img} alt="" widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 85vw" />
+            <span class="ep">{e.ep}</span>
+            <p class="reel-title">{e.title[0]}<em>{e.title[1]}</em>{e.title[2]}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-sec">
     <div class="container faq">
       <div class="reveal">
-        <Mark />
+        <span class="hand side">perguntou, a Ange responde</span>
         <h2>Dúvidas <em>comuns</em></h2>
         <a class="more" href="/perguntas-frequentes">Todas as perguntas</a>
       </div>
@@ -202,63 +258,106 @@ const faqs = [
     </div>
   </section>
 
+  <WaveEdge color={MAR} bg={ESPUMA} />
+
   <!-- FECHAMENTO -->
-  <section class="section alt closing">
+  <section class="section sea closing">
     <div class="container narrow center reveal">
-      <Mark variant="sun" />
+      <Doodle name="heart" class="close-heart" />
       <h2>Vamos <em>conversar?</em></h2>
-      <span class="kicker">Com gentileza, não com força</span>
-      <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Agendar uma conversa</a>
+      <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu respondo pessoalmente.</p>
+      <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
+      <p class="hand sign">com gentileza, não com força ♡ Ange</p>
     </div>
   </section>
 </Base>
 
 <style>
-  /* HERO — celular: foto em cima, texto embaixo; computador: texto sobre a foto */
-  .hero { position: relative; background: var(--petroleo); color: var(--espuma); overflow: hidden; }
-  .hero :global(.hero-img) { display: block; width: 100%; height: 64svh; min-height: 380px; object-fit: cover; object-position: 38% 42%; }
-  .hero-shade { position: absolute; left: 0; right: 0; top: 0; height: 64svh; min-height: 380px; background: linear-gradient(to bottom, rgb(36 76 74 / .55) 0%, rgb(36 76 74 / 0) 22%, rgb(36 76 74 / 0) 70%, rgb(36 76 74 / 1) 100%); }
-  .hero-inner { position: relative; padding-block: 0 3.5rem; margin-top: -3rem; }
-  .hero-copy { max-width: 34rem; }
-  .hero h1 { color: var(--espuma); font-size: clamp(2.1rem, 1.5rem + 3vw, 3.6rem); }
-  .hero h1 em { color: var(--espuma); }
-  .hero p { color: var(--on-dark-soft); }
-  .kicker.light { color: var(--on-dark-soft); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; margin: 2rem 0 1.8rem; }
-  .reg { font-size: .78rem; letter-spacing: .04em; margin: 0; }
-  @media (min-width: 900px) {
-    .hero { min-height: 100svh; display: flex; align-items: center; }
-    .hero :global(.hero-img) { position: absolute; inset: 0; height: 100%; object-position: 30% 50%; }
-    .hero-shade { inset: 0; height: auto; background: linear-gradient(to left, rgb(36 76 74 / .9) 0%, rgb(36 76 74 / .72) 40%, rgb(36 76 74 / 0) 72%), linear-gradient(to bottom, rgb(36 76 74 / .35), transparent 25%); }
-    .hero-inner { display: flex; justify-content: flex-end; margin-top: 0; padding-block: 8rem 5rem; }
-  }
+  /* ABERTURA */
+  .photo { position: relative; height: 62svh; min-height: 360px; max-height: 760px; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 38% 45%; }
+  .photo-wave { position: absolute; left: 0; right: 0; bottom: 0; }
+  .photo-note { position: absolute; right: 8%; top: 30%; color: var(--petroleo); font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); transform: rotate(-6deg); text-shadow: 0 0 10px rgb(247 241 231 / .95), 0 0 2px rgb(247 241 231 / .9); display: grid; justify-items: start; }
+  .photo-note :global(.photo-arrow) { width: 42px; color: var(--petroleo); transform: rotate(40deg) scaleX(-1); margin-left: -10px; }
+  .hero-grid { display: grid; gap: 1rem 4rem; padding-block: 1.5rem clamp(3rem, 2rem + 3vw, 5rem); }
+  .hello { display: inline-block; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .8rem; }
+  .hero h1 { max-width: 14ch; }
+  .lead { font-size: var(--step-1); line-height: 1.6; color: var(--text-soft); max-width: 34rem; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; margin: 2rem 0 1.6rem; }
+  .cta-note { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.45rem; transform: rotate(-2deg); }
+  .cta-note :global(.cta-arrow) { width: 46px; color: var(--terracota); transform: scaleX(-1) rotate(10deg); }
+  .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); margin: 0; }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: end; } .photo { height: 70svh; } .photo :global(img) { object-position: 30% 48%; } }
+
+  .side { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.7rem; margin-bottom: .8rem; transform: rotate(-2deg); }
+  .side :global(.mini) { width: 28px; color: var(--terracota); }
+
+  /* CICLO */
+  .cycle { display: grid; gap: 3rem; align-items: start; }
+  .cycle .note { margin-top: 2rem; }
+  @media (min-width: 900px) { .cycle { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+
+  /* MAR */
+  .sea :global(.sea-wave) { width: 60px; color: var(--sol); margin-bottom: 1rem; }
+  .sea .sub.light, .code.light { color: var(--on-dark-soft); }
+  .sea .item p { color: var(--on-dark-soft); }
+  .sea .item h3 em { color: var(--espuma); }
+  .num.hand { font-size: 3.4rem; opacity: 1; color: var(--sol); }
+
+  /* ACOMPANHAMENTOS */
+  .programs { display: grid; gap: 1.5rem; }
+  .program { display: block; text-decoration: none; color: inherit; padding: 2rem 0 0; border-top: 1px solid var(--line); }
+  .program h3 { font-size: var(--step-2); }
+  .program h3 em { color: var(--petroleo); }
+  .program p { color: var(--text-soft); max-width: 32rem; }
+  .program:hover h3 em { color: var(--accent-text); }
+  @media (min-width: 768px) { .programs { grid-template-columns: 1fr 1fr; gap: 4rem; } }
 
   /* SOBRE */
-  .about { display: grid; gap: 3rem; align-items: center; }
-  .about-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: var(--radius); }
-  .about-text p { color: var(--text-soft); }
-  @media (min-width: 900px) { .about { grid-template-columns: 0.85fr 1fr; gap: 6rem; } }
+  .about { display: grid; gap: 3.5rem; align-items: center; }
+  .about-art { position: relative; width: min(78vw, 380px); justify-self: center; }
+  .about-art .polaroid { transform: rotate(-2.5deg); }
+  .about-art :global(.about-sun) { position: absolute; width: 64px; right: -22px; top: -26px; color: var(--terracota); }
+  .likes { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+  .likes li { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--petroleo); }
+  .likes :global(svg) { width: 30px; color: var(--terracota); }
+  .likes li:last-child :global(svg) { width: 46px; }
+  @media (min-width: 900px) { .about { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+
+  /* COMO FUNCIONA */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.2rem; }
+  .steps li { position: relative; padding-left: 3.2rem; }
+  .step-n { position: absolute; left: 0; top: -.4rem; font-size: 3rem; color: var(--terracota-escura); }
+  .steps h3 { margin-bottom: .3rem; }
+  .steps p { color: var(--text-soft); margin: 0; }
+  @media (min-width: 768px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; } }
+  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } .steps li { padding-left: 0; padding-top: 3.4rem; } .step-n { top: 0; } }
 
   /* DEPOIMENTOS */
-  .quotes { display: grid; gap: 1.2rem; }
-  .quote { margin: 0; background: var(--espuma); border-radius: var(--radius); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; }
-  .quote blockquote { margin: 0; color: var(--text-soft); font-size: .95rem; }
-  .quote figcaption { display: grid; font-size: .88rem; }
-  .quote figcaption span { font-size: .8rem; color: var(--text-soft); }
-  @media (min-width: 900px) { .quotes { grid-template-columns: repeat(3, 1fr); } }
+  .cards { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; } }
+
+  /* NUTRI ANGE TE EXPLICA */
+  .explica-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 2.5rem; }
+  .explica-title { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem); line-height: 1; color: var(--petroleo); margin: 0 0 .8rem; }
+  .reels { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .reels > * { scroll-snap-align: start; }
+  @media (min-width: 768px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; gap: 1.4rem; } }
 
   /* FAQ */
+  .faq-sec { padding-top: 0; }
   .faq { display: grid; gap: 2.5rem; }
   .faq-list details { border-bottom: 1px solid var(--line); }
   .faq-list details:first-child { border-top: 1px solid var(--line); }
   .faq-list summary { cursor: pointer; list-style: none; padding: 1.3rem 2.5rem 1.3rem 0; position: relative; font-family: var(--font-serif); font-size: var(--step-1); color: var(--petroleo); }
   .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-family: var(--font-sans); font-weight: 300; font-size: 1.6rem; color: var(--terracota); transition: transform .2s ease; }
+  .faq-list summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-family: var(--font-hand); font-size: 2rem; color: var(--terracota-escura); transition: transform .2s ease; }
   .faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
   .faq-list p { color: var(--text-soft); padding-bottom: 1.3rem; margin: 0; }
   @media (min-width: 900px) { .faq { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
 
   /* FECHAMENTO */
-  .closing h2 { margin-bottom: .3rem; }
-  .closing .kicker { margin-bottom: 2rem; }
+  .closing :global(.close-heart) { width: 40px; color: var(--sol); margin: 0 auto 1rem; display: block; }
+  .closing .btn { margin-top: 1rem; }
+  .sign { font-size: 1.8rem; margin-top: 2rem; }
 </style>

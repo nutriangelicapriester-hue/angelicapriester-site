@@ -1,6 +1,6 @@
 ---
 // Rabiscos "à mão" (caderno da Angie). Traço em currentColor.
-interface Props { name: 'arrow' | 'arrow-down' | 'circle' | 'sun' | 'heart' | 'star' | 'wave' | 'fusca' | 'squiggle'; class?: string; label?: string }
+interface Props { name: 'arrow' | 'arrow-down' | 'circle' | 'sun' | 'heart' | 'star' | 'wave' | 'fusca' | 'squiggle' | 'shell'; class?: string; label?: string }
 const { name, class: cls, label } = Astro.props;
 const a = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' };
 ---
@@ -27,6 +27,9 @@ const a = label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true'
 )}
 {name === 'squiggle' && (
   <svg class:list={['doodle', cls]} viewBox="0 0 200 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" preserveAspectRatio="none" {...a}><path d="M3 9c20-6 34 4 52-2s34 4 52-1 36 5 54-1 24 2 36 0"/></svg>
+)}
+{name === 'shell' && (
+  <svg class:list={['doodle', cls]} viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {...a}><path d="M20 35L5 15C8 6 32 6 35 15L20 35z"/><path d="M20 35L12 9M20 35l0-27M20 35l8-26M20 35L7 13M20 35l13-22"/><path d="M15 36h10"/></svg>
 )}
 {name === 'fusca' && (
   <svg class:list={['doodle', cls]} viewBox="0 0 130 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" {...a}>
