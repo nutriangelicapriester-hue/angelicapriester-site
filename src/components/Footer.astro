@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Doodle from './Doodle.astro';
+import Letra from './Letra.astro';
 import { site, programs } from '../data/site';
 import { waLink } from '../lib/wa';
 const year = new Date().getFullYear();
@@ -11,6 +12,7 @@ const year = new Date().getFullYear();
     <div class="about">
       <Logo light />
       <p class="tag">com gentileza, não com força</p>
+      <Letra name="assinatura" class="foot-assin" />
       <p class="fusca"><Doodle name="fusca" label="Desenho de um Fusca" /><span>de {site.city} para o Brasil inteiro, às vezes chegando de Fusca</span></p>
       <p class="small">{site.role} · {site.crn}<br />{site.city} ({site.state}) e online para todo o Brasil</p>
     </div>
@@ -60,6 +62,7 @@ const year = new Date().getFullYear();
   a:hover { color: var(--espuma); text-decoration: underline; }
   .tag { font-family: var(--font-serif); font-style: italic; color: var(--espuma); margin-top: 1rem; font-size: 1.1rem; }
   .small { font-size: .85rem; }
+  .about :global(.foot-assin) { width: 190px; color: var(--sol); margin-top: .4rem; }
   .fusca { display: flex; align-items: center; gap: .8rem; margin: 1.2rem 0; font-family: var(--font-hand); font-size: 1.25rem; line-height: 1.15; color: var(--espuma); }
   .fusca :global(svg) { width: 74px; flex: none; color: var(--sol); }
   .contact a, .contact span { display: inline-flex; gap: .6rem; align-items: flex-start; }

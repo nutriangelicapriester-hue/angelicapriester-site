@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Doodle from '../components/Doodle.astro';
 import WaveEdge from '../components/WaveEdge.astro';
+import Letra from '../components/Letra.astro';
 import { site, programs } from '../data/site';
 import { waLink } from '../lib/wa';
 import varanda from '../assets/fotos/angelica-varanda.jpg';
@@ -263,11 +264,12 @@ const faqs = [
   <!-- FECHAMENTO -->
   <section class="section sea closing">
     <div class="container narrow center reveal">
-      <Doodle name="heart" class="close-heart" />
-      <h2>Vamos <em>conversar?</em></h2>
+      <Letra name="gostou" class="gostou" />
+      <h2>Então vamos <em>conversar?</em></h2>
       <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu respondo pessoalmente.</p>
       <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
-      <p class="hand sign">com gentileza, não com força ♡ Ange</p>
+      <p class="hand sign">com gentileza, não com força ♡</p>
+      <Letra name="assinatura" class="assin" />
     </div>
   </section>
 </Base>
@@ -359,5 +361,7 @@ const faqs = [
   /* FECHAMENTO */
   .closing :global(.close-heart) { width: 40px; color: var(--sol); margin: 0 auto 1rem; display: block; }
   .closing .btn { margin-top: 1rem; }
-  .sign { font-size: 1.8rem; margin-top: 2rem; }
+  .sign { font-size: 1.8rem; margin: 2.2rem 0 .6rem; }
+  .closing :global(.gostou) { width: 150px; color: var(--sol); margin: 0 auto 1.2rem; transform: rotate(-4deg); }
+  .closing :global(.assin) { width: 230px; color: var(--espuma); margin: 0 auto; }
 </style>

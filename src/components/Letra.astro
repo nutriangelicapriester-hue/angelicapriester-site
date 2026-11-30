@@ -1,0 +1,21 @@
+---
+// Letra de verdade da Angélica (vetorizada). Cor = currentColor.
+import assinatura from '../assets/letra/assinatura.svg?raw';
+import gostou from '../assets/letra/gostou.svg?raw';
+import peleBonita from '../assets/letra/pele-bonita.svg?raw';
+
+interface Props { name: 'assinatura' | 'gostou' | 'pele-bonita'; class?: string; label?: string }
+const { name, class: cls, label } = Astro.props;
+const svgs = { assinatura, gostou, 'pele-bonita': peleBonita };
+const labels = { assinatura: 'Angélica Priester (assinatura)', gostou: 'Gostou?', 'pele-bonita': 'Pele bonita' };
+const svg = svgs[name]
+  .replace(/<svg([^>]*?)\swidth="[^"]*"/, '<svg$1')
+  .replace(/<svg([^>]*?)\sheight="[^"]*"/, '<svg$1')
+  .replace('<svg', `<svg role="img" aria-label="${label ?? labels[name]}"`);
+---
+<span class:list={['letra', cls]} set:html={svg} />
+<style>
+  .letra { display: inline-block; line-height: 0; }
+  .letra :global(svg) { width: 100%; height: auto; display: block; overflow: visible; }
+  .letra :global(path) { stroke: currentColor; stroke-width: 90; stroke-linejoin: round; }
+</style>

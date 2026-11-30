@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Doodle from '../components/Doodle.astro';
 import WaveEdge from '../components/WaveEdge.astro';
+import Letra from '../components/Letra.astro';
 import { site } from '../data/site';
 import { waLink } from '../lib/wa';
 import consultorio from '../assets/fotos/angelica-consultorio.jpg';
@@ -53,6 +54,7 @@ const ld = [
         <h1>Eu sou a Angélica, mas pode me chamar de <em class="grifo">Ange.</em></h1>
         <p class="lead">Nutricionista e esteticista. Há {site.years} anos eu ajudo mulheres a entender o que a pele está tentando dizer, e a cuidar dela de dentro e de fora.</p>
         <p class="sub">Sou daquelas que leem o artigo inteiro, não só o resumo. Gosto de entender o mecanismo e de ligar os pontos entre o que você come, como você vive e o que aparece no espelho. É isso que eu levo para cada atendimento.</p>
+        <Letra name="assinatura" class="intro-assin" />
         <p class="reg">Nutricionista {site.crn} · {site.city} ({site.state}) e online</p>
       </div>
       <div class="intro-art">
@@ -156,8 +158,8 @@ const ld = [
   <!-- FECHAMENTO -->
   <section class="section sea closing">
     <div class="container narrow center reveal">
-      <Doodle name="heart" class="close-heart" />
-      <h2>Vamos <em>conversar?</em></h2>
+      <Letra name="gostou" class="gostou" />
+      <h2>Então vamos <em>conversar?</em></h2>
       <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu te explico como funcionam os acompanhamentos.</p>
       <div class="closing-actions">
         <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
@@ -173,6 +175,7 @@ const ld = [
   .hello { display: inline-block; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .6rem; }
   .intro h1 { max-width: 16ch; }
   .lead { font-family: var(--font-serif); font-size: var(--step-1); line-height: 1.55; color: var(--petroleo); }
+  .intro :global(.intro-assin) { width: 240px; color: var(--petroleo); margin: .6rem 0 1rem; }
   .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); }
   .intro-art { position: relative; width: min(78vw, 400px); justify-self: center; }
   .art-note { position: absolute; left: -12%; bottom: -3.4rem; font-size: 1.4rem; display: inline-flex; align-items: center; gap: .3rem; transform: rotate(-3deg); white-space: nowrap; }
@@ -209,6 +212,6 @@ const ld = [
   .notes .note { max-width: 24rem; width: 100%; }
   @media (min-width: 900px) { .notes { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
 
-  .closing :global(.close-heart) { width: 40px; color: var(--sol); margin: 0 auto 1rem; display: block; }
+  .closing :global(.gostou) { width: 150px; color: var(--sol); margin: 0 auto 1.2rem; transform: rotate(-4deg); }
   .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem 2rem; margin-top: 1.5rem; }
 </style>
