@@ -2,39 +2,36 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Mark from '../components/Mark.astro';
+import Doodle from '../components/Doodle.astro';
+import WaveEdge from '../components/WaveEdge.astro';
 import { site } from '../data/site';
 import { waLink } from '../lib/wa';
 import consultorio from '../assets/fotos/angelica-consultorio.jpg';
 import oculos from '../assets/fotos/angelica-oculos.jpg';
 
-const msg = 'Olá, Angélica! Li sobre você no site e quero conversar sobre a minha pele.';
+const msg = 'Oi, Ange! Li sobre você no site e quero conversar sobre a minha pele.';
+const ESPUMA = '#f7f1e7';
+const AREIA = '#efe6d8';
+const MAR = '#244c4a';
 
 const formacao = [
-  { n: '01', t: 'Nutrição', s: 'Graduação', d: 'A base para olhar o que acontece por dentro: alimentação, intestino, inflamação e hormônios.' },
-  { n: '02', t: 'Estética e Cosmetologia', s: 'Graduação', d: 'A base para cuidar da pele por fora: avaliação, ativos, procedimentos e rotina de cuidados.' },
-  { n: '03', t: 'Personalização de skincare', s: 'Especialização', d: 'Para montar rotinas que fazem sentido para a sua pele, e não para a pele “média” de um rótulo.' },
-  { n: '04', t: 'Saúde intestinal', s: 'Especialização', d: 'Porque o intestino conversa com a pele o tempo todo, e muitas vezes é ali que a investigação começa.' },
-  { n: '05', t: 'Comportamento alimentar', s: 'Especialização', d: 'Porque mudar a alimentação não é só trocar alimentos. É entender a sua relação com a comida, sem culpa.' },
+  { t: 'Nutrição', s: 'Graduação', d: 'A base para olhar o que acontece por dentro: alimentação, intestino, inflamação e hormônios.' },
+  { t: 'Estética e Cosmetologia', s: 'Graduação', d: 'A base para cuidar da pele por fora: avaliação, ativos, procedimentos e rotina de cuidados.' },
+  { t: 'Personalização de skincare', s: 'Especialização', d: 'Para montar rotinas que fazem sentido para a sua pele, e não para a pele “média” de um rótulo.' },
+  { t: 'Saúde intestinal', s: 'Especialização', d: 'Porque o intestino conversa com a pele o tempo todo, e muitas vezes é ali que a investigação começa.' },
+  { t: 'Comportamento alimentar', s: 'Especialização', d: 'Porque mudar a alimentação não é só trocar alimentos. É entender a sua relação com a comida, sem culpa.' },
 ];
 
 const valores = [
-  { n: '01', t: 'Ciência antes de tendência', d: 'Cada orientação tem um porquê. Se não há evidência, eu te digo. Se a resposta é “depende”, eu te explico do que depende.' },
-  { n: '02', t: 'A sua rotina é o ponto de partida', d: 'Não adianta um plano perfeito que não cabe na sua vida. A gente constrói o possível e ajusta no caminho.' },
-  { n: '03', t: 'Sem julgamento', d: 'Você não precisa chegar com a pele, a alimentação ou os hábitos “em dia”. Pode chegar como está.' },
+  { t: 'ciência antes de tendência', d: 'Cada orientação tem um porquê. Se não há evidência, eu te digo. Se a resposta é “depende”, eu te explico do que depende.', r: -2 },
+  { t: 'sua rotina é o ponto de partida', d: 'Não adianta um plano perfeito que não cabe na sua vida. A gente constrói o possível e ajusta no caminho.', r: 1.5 },
+  { t: 'aqui não tem julgamento', d: 'Você não precisa chegar com a pele, a alimentação ou os hábitos “em dia”. Pode chegar do jeito que está.', r: -1 },
 ];
 
 const ld = [
+  { '@context': 'https://schema.org', '@type': 'AboutPage', name: `Sobre ${site.name}`, url: `${site.url}/sobre`, mainEntity: { '@id': `${site.url}/#angelica` } },
   {
-    '@context': 'https://schema.org',
-    '@type': 'AboutPage',
-    name: `Sobre ${site.name}`,
-    url: `${site.url}/sobre`,
-    mainEntity: { '@id': `${site.url}/#angelica` },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Início', item: site.url },
       { '@type': 'ListItem', position: 2, name: 'Sobre', item: `${site.url}/sobre` },
@@ -44,128 +41,174 @@ const ld = [
 ---
 <Base
   title="Sobre Angélica Priester | Nutricionista e Esteticista"
-  description={`Conheça Angélica Priester, nutricionista (${site.crn}) e esteticista com ${site.years} anos de experiência no cuidado da pele com melasma e acne, de dentro para fora.`}
+  description={`Conheça Angélica Priester (Ange), nutricionista (${site.crn}) e esteticista com ${site.years} anos de experiência no cuidado da pele com melasma e acne, de dentro para fora.`}
   waMessage={msg}
   jsonLd={ld}
 >
   <!-- ABERTURA -->
   <section class="section intro">
     <div class="container intro-grid">
-      <div class="reveal">
-        <span class="kicker">Sobre mim</span>
-        <h1>Oi, eu sou a <em>Angélica.</em></h1>
+      <div>
+        <span class="hand hello">prazer!</span>
+        <h1>Eu sou a Angélica, mas pode me chamar de <em class="grifo">Ange.</em></h1>
         <p class="lead">Nutricionista e esteticista. Há {site.years} anos eu ajudo mulheres a entender o que a pele está tentando dizer, e a cuidar dela de dentro e de fora.</p>
-        <p class="sub">Sou daquelas que leem o artigo inteiro, não só o resumo. Gosto de entender o mecanismo, de ligar os pontos entre o que você come, como você vive e o que aparece no espelho. É isso que eu levo para cada atendimento.</p>
-        <span class="code">Nutricionista {site.crn}</span>
+        <p class="sub">Sou daquelas que leem o artigo inteiro, não só o resumo. Gosto de entender o mecanismo e de ligar os pontos entre o que você come, como você vive e o que aparece no espelho. É isso que eu levo para cada atendimento.</p>
+        <p class="reg">Nutricionista {site.crn} · {site.city} ({site.state}) e online</p>
       </div>
-      <div class="intro-photo reveal">
-        <Image src={consultorio} alt="Angélica Priester no consultório, com os diplomas na parede ao fundo" widths={[400, 600, 800, 1000]} sizes="(min-width: 900px) 460px, 100vw" loading="eager" fetchpriority="high" />
+      <div class="intro-art">
+        <figure class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <Image src={consultorio} alt="Angélica Priester no consultório, com os diplomas na parede ao fundo" widths={[360, 540, 720]} sizes="(min-width: 900px) 400px, 80vw" loading="eager" fetchpriority="high" />
+          <figcaption>meu cantinho ☀</figcaption>
+        </figure>
+        <span class="hand art-note"><Doodle name="arrow" class="art-arrow" />os diplomas são de verdade, viu?</span>
       </div>
     </div>
   </section>
 
-  <!-- MANIFESTO -->
-  <section class="band">
+  <WaveEdge color={MAR} bg={ESPUMA} />
+
+  <!-- MANIFESTO (o mar) -->
+  <section class="section sea">
     <div class="container narrow center reveal">
-      <Mark />
+      <Doodle name="wave" class="sea-wave" />
       <h2>Eu não acredito em tratar a pele <em>com força.</em></h2>
-      <p>Ácidos demais, rotinas de dez passos, dietas que cortam tudo, promessas de pele perfeita em trinta dias. A pele responde mal à guerra. Ela melhora quando é compreendida: quando a gente descobre o que está desequilibrado e cuida disso com constância.</p>
-      <p class="signature">com gentileza, não com força</p>
+      <p class="sub light">Ácidos demais, rotinas de dez passos, dietas que cortam tudo, promessas de pele perfeita em trinta dias. A pele responde mal à guerra. Ela melhora quando é compreendida: quando a gente descobre o que está desequilibrado e cuida disso com constância.</p>
+      <p class="hand sign">com gentileza, não com força</p>
     </div>
   </section>
+
+  <WaveEdge color={MAR} bg={AREIA} flip />
 
   <!-- HISTÓRIA -->
-  <section class="section">
+  <section class="section sand">
     <div class="container story">
-      <div class="story-photo reveal">
-        <Image src={oculos} alt="Angélica Priester de óculos, sorrindo" widths={[360, 540, 720]} sizes="(min-width: 900px) 380px, 100vw" />
+      <div class="story-art reveal">
+        <figure class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <Image src={oculos} alt="Angélica Priester de óculos, sorrindo" widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 80vw" />
+          <figcaption>modo nerd: ligado</figcaption>
+        </figure>
       </div>
       <div class="reveal">
-        <Mark variant="sun" />
-        <h2>Como eu <em>cheguei aqui</em></h2>
+        <span class="hand side">como eu cheguei aqui <Doodle name="shell" class="mini" /></span>
+        <h2>Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
         <p class="sub todo">[Aqui entra a sua história, nas suas palavras: por que escolheu nutrição e estética, quando a pele virou o seu foco e o que te fez juntar as duas formações. Assim que você me mandar, eu escrevo este trecho.]</p>
-        <p class="sub">Com o tempo, ficou claro para mim que tratar só por fora ou só por dentro deixava o trabalho pela metade. Por isso eu juntei as duas formações num atendimento só. Hoje atendo em {site.city} ({site.state}) e online, para mulheres de todo o Brasil.</p>
-        <p class="sub">Fora do consultório, sou uma pessoa simples: gosto de praia, de gente de verdade e de conversa franca. Tenho tatuagem, estilo próprio e nenhuma vontade de parecer alguém que eu não sou. Acho que é por isso que as pacientes se sentem à vontade comigo.</p>
+        <p class="sub">Com o tempo, ficou claro para mim que tratar só por fora ou só por dentro deixava o trabalho pela metade. Por isso juntei as duas formações num atendimento só.</p>
+        <p class="sub">Fora do consultório, sou uma pessoa simples. Gosto de natureza, de praia, de um livro bom e de trabalhos manuais. Já viajei de moto pilotando, e hoje ando por aí de Fusca. Tenho tatuagem, estilo próprio e nenhuma vontade de parecer alguém que eu não sou.</p>
+        <ul class="likes" aria-label="Coisas que a Ange ama">
+          <li><Doodle name="wave" /> praia</li>
+          <li><Doodle name="star" /> leitura</li>
+          <li><Doodle name="heart" /> artesanato</li>
+          <li><Doodle name="fusca" /> Fusca</li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <WaveEdge color={AREIA} bg={ESPUMA} flip />
+
   <!-- FORMAÇÃO -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <div class="head reveal">
-        <Mark />
+        <span class="hand side">o que eu estudei (e sigo estudando)</span>
         <h2>Formação</h2>
-        <p class="sub">Duas graduações e especializações escolhidas a dedo para cuidar da pele por completo.</p>
       </div>
-      <div class="numbered two">
-        {formacao.map((f) => (
-          <article class="item reveal">
-            <span class="num">{f.n}</span>
+      <ol class="formacao">
+        {formacao.map((f, i) => (
+          <li class="reveal">
+            <span class="hand n">{i + 1}</span>
             <div>
               <h3><em>{f.t}</em></h3>
               <span class="code">{f.s}</span>
               <p>{f.d}</p>
             </div>
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <!-- COMO EU ATENDO -->
-  <section class="section">
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+
+  <!-- COMO EU ATENDO: post-its -->
+  <section class="section sand">
     <div class="container">
-      <div class="head reveal">
-        <Mark variant="sun" />
+      <div class="head center reveal">
+        <span class="hand side">combinados da Ange</span>
         <h2>Como eu <em>atendo</em></h2>
       </div>
-      <div class="numbered three">
+      <div class="notes">
         {valores.map((v) => (
-          <article class="item reveal">
-            <span class="num">{v.n}</span>
-            <div>
-              <h3><em>{v.t}</em></h3>
-              <p>{v.d}</p>
-            </div>
-          </article>
+          <div class="note reveal" style={`transform: rotate(${v.r}deg)`}>
+            <span class="tape" aria-hidden="true"></span>
+            <span class="hand">{v.t}</span>
+            <p>{v.d}</p>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
+  <WaveEdge color={MAR} bg={AREIA} />
+
   <!-- FECHAMENTO -->
-  <section class="section alt closing">
+  <section class="section sea closing">
     <div class="container narrow center reveal">
-      <Mark variant="sun" />
+      <Doodle name="heart" class="close-heart" />
       <h2>Vamos <em>conversar?</em></h2>
-      <p class="sub">Me conta o que você está vivendo com a sua pele. Eu te explico como funcionam os acompanhamentos.</p>
+      <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu te explico como funcionam os acompanhamentos.</p>
       <div class="closing-actions">
-        <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Agendar uma conversa</a>
-        <a class="more" href="/acompanhamentos">Ver acompanhamentos</a>
+        <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
+        <a class="more light-link" href="/acompanhamentos">Ver acompanhamentos</a>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .intro { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
-  .intro-grid { display: grid; gap: 3rem; align-items: center; }
+  .intro { padding-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .intro-grid { display: grid; gap: 3.5rem; align-items: center; }
+  .hello { display: inline-block; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .6rem; }
+  .intro h1 { max-width: 16ch; }
   .lead { font-family: var(--font-serif); font-size: var(--step-1); line-height: 1.55; color: var(--petroleo); }
-  .intro-photo :global(img), .story-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
-  .intro-photo :global(img) { object-position: 50% 22%; }
-  .story-photo :global(img) { object-position: 50% 30%; }
-  @media (min-width: 900px) { .intro-grid { grid-template-columns: 1.05fr .95fr; gap: 6rem; } }
+  .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); }
+  .intro-art { position: relative; width: min(78vw, 400px); justify-self: center; }
+  .art-note { position: absolute; left: -12%; bottom: -3.4rem; font-size: 1.4rem; display: inline-flex; align-items: center; gap: .3rem; transform: rotate(-3deg); white-space: nowrap; }
+  .art-note :global(.art-arrow) { width: 44px; color: var(--terracota); transform: rotate(-150deg); }
+  @media (min-width: 900px) { .intro-grid { grid-template-columns: 1.1fr .9fr; gap: 6rem; } .intro-art { margin-bottom: 3rem; } }
+  @media (max-width: 899px) { .intro-art { margin-bottom: 4rem; } .art-note { left: 0; } }
 
-  .band p { max-width: 38rem; margin-inline: auto; }
-  .signature { font-family: var(--font-serif); font-style: italic; color: var(--espuma); margin: 2rem auto 0; font-size: 1.15rem; }
+  .sea :global(.sea-wave) { width: 60px; color: var(--sol); margin: 0 auto 1rem; display: block; }
+  .sea .sub.light { color: var(--on-dark-soft); }
+  .sea .sign { font-size: 1.9rem; margin-top: 2rem; }
 
-  .story { display: grid; gap: 3rem; align-items: center; }
-  .story-photo { max-width: 420px; }
+  .side { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.7rem; margin-bottom: .8rem; transform: rotate(-2deg); }
+  .side :global(.mini) { width: 28px; color: var(--terracota); }
+
+  .story { display: grid; gap: 3.5rem; align-items: center; }
+  .story-art { width: min(74vw, 360px); justify-self: center; }
+  .story-art .polaroid { transform: rotate(-2.5deg); }
   .todo { background: rgb(200 135 97 / .12); border-left: 2px solid var(--terracota); padding: .8rem 1rem; font-style: italic; }
-  @media (min-width: 900px) { .story { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+  .likes { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+  .likes li { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--petroleo); }
+  .likes :global(svg) { width: 30px; color: var(--terracota); }
+  .likes li:last-child :global(svg) { width: 46px; }
+  @media (min-width: 900px) { .story { grid-template-columns: .75fr 1.25fr; gap: 6rem; } }
 
-  @media (min-width: 1000px) { .three { grid-template-columns: repeat(3, 1fr); gap: 3rem; } .three .item { grid-template-columns: 1fr; gap: .8rem; } .three .item h3 { font-size: var(--step-1); } }
+  .formacao { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.4rem; }
+  .formacao li { display: grid; grid-template-columns: 2.6rem 1fr; gap: .6rem; }
+  .formacao .n { font-size: 3rem; line-height: .9; color: var(--terracota-escura); }
+  .formacao h3 { font-size: var(--step-2); margin-bottom: .3rem; }
+  .formacao h3 em { color: var(--petroleo); }
+  .formacao p { color: var(--text-soft); margin: 0; }
+  @media (min-width: 768px) { .formacao { grid-template-columns: 1fr 1fr; gap: 3rem 4.5rem; } }
 
-  .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem 2rem; margin-top: 2rem; }
+  .notes { display: grid; gap: 2.5rem; justify-items: center; }
+  .notes .note { max-width: 24rem; width: 100%; }
+  @media (min-width: 900px) { .notes { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+
+  .closing :global(.close-heart) { width: 40px; color: var(--sol); margin: 0 auto 1rem; display: block; }
+  .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.2rem 2rem; margin-top: 1.5rem; }
 </style>
