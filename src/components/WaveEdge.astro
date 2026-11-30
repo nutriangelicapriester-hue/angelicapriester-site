@@ -1,0 +1,13 @@
+---
+// Borda em onda entre seções (espuma do mar sobre a areia).
+interface Props { color: string; flip?: boolean; bg?: string }
+const { color, flip = false, bg = 'transparent' } = Astro.props;
+---
+<div class:list={['wave-edge', { flip }]} style={`background:${bg}`} aria-hidden="true">
+  <svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 38c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v32H0z" fill={color}/></svg>
+</div>
+<style>
+  .wave-edge { line-height: 0; margin-top: -1px; margin-bottom: -1px; }
+  .wave-edge svg { display: block; width: 100%; height: clamp(28px, 4vw, 64px); }
+  .flip svg { transform: scaleY(-1); }
+</style>

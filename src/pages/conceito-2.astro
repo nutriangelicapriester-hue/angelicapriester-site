@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Doodle from '../components/Doodle.astro';
+import WaveEdge from '../components/WaveEdge.astro';
+import { site, programs } from '../data/site';
+import { waLink } from '../lib/wa';
+import varandaFull from '../assets/fotos/angelica-varanda.jpg';
+
+const msg = 'Oi, Angie! Vim pelo site e quero entender o que está acontecendo com a minha pele.';
+---
+<Base title="Conceito 2 · Mar aberto" description="Prévia de direção visual." waMessage={msg} noindex>
+  <!-- ABERTURA -->
+  <section class="hero2">
+    <div class="photo">
+      <Image src={varandaFull} alt="Angélica Priester sorrindo na varanda, com o braço tatuado apoiado no parapeito" widths={[480, 768, 1080, 1500]} sizes="100vw" loading="eager" fetchpriority="high" />
+      <span class="hand photo-note">essa sou eu ☀<Doodle name="arrow-down" class="photo-arrow" /></span>
+      <div class="photo-wave"><WaveEdge color="#f7f1e7" /></div>
+    </div>
+    <div class="container hero2-grid grain-none">
+      <div>
+        <span class="hand hello">oi, maravilhosa!</span>
+        <h1>Sua pele precisa ser <em class="grifo">compreendida</em>, não combatida.</h1>
+      </div>
+      <div>
+        <p class="lead">Eu sou a Angélica, mas pode me chamar de Angie. Sou nutricionista e esteticista e cuido de mulheres com melasma e acne de dentro, com alimentação, e de fora, com skincare feito para a sua pele.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
+          <span class="hand cta-note"><Doodle name="arrow" class="cta-arrow" />quem responde sou eu, viu?</span>
+        </div>
+        <p class="reg">Nutricionista {site.crn} · {site.years} anos de experiência · Online e em {site.city}</p>
+      </div>
+    </div>
+  </section>
+
+  <WaveEdge color="#efe6d8" bg="#f7f1e7" />
+
+  <!-- O CICLO -->
+  <section class="section sand">
+    <div class="container cycle">
+      <div>
+        <span class="hand side">você já tentou...</span>
+        <ul class="tried">
+          <li>ácido novo todo mês</li>
+          <li>sabonete “para pele oleosa”</li>
+          <li>o protocolo da amiga</li>
+          <li>dieta cortando tudo</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Melhora, piora, <em>melhora de novo.</em></h2>
+        <p class="sub">Por algumas semanas a pele responde. Depois a mancha volta, as espinhas voltam, e fica a sensação de que você fez alguma coisa errada.</p>
+        <p class="sub">Você não fez. Na maioria das vezes, o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele.</p>
+        <div class="note">
+          <span class="tape" aria-hidden="true"></span>
+          <span class="hand">nota da Angie:</span>
+          <p>tratar só por fora ou só por dentro costuma dar um alívio que não dura. Por isso eu cuido das duas frentes juntas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <WaveEdge color="#244c4a" bg="#efe6d8" />
+
+  <!-- DE DENTRO PARA FORA (o mar) -->
+  <section class="section sea">
+    <div class="container">
+      <div class="head">
+        <Doodle name="wave" class="sea-wave" />
+        <h2>Por que <em>de dentro para fora</em></h2>
+        <p class="sub light">A pele é a superfície. A saúde, as profundezas.</p>
+      </div>
+      <div class="numbered two">
+        <article class="item">
+          <span class="num hand">1</span>
+          <div><h3><em>De dentro</em></h3><span class="code light">Nutrição</span><p>Intestino, inflamação, hormônios, os nutrientes que a pele usa para se reparar e a sua relação com a comida, sem terrorismo nutricional.</p></div>
+        </article>
+        <article class="item">
+          <span class="num hand">2</span>
+          <div><h3><em>De fora</em></h3><span class="code light">Estética</span><p>Skincare personalizado e sem excesso, cuidado com a barreira da pele e fotoproteção que funciona no seu dia a dia.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <WaveEdge color="#244c4a" bg="#f7f1e7" flip />
+
+  <!-- ACOMPANHAMENTOS -->
+  <section class="section">
+    <div class="container">
+      <div class="head">
+        <span class="hand side">por onde começar?</span>
+        <h2>Acompanhamentos</h2>
+      </div>
+      <div class="programs">
+        <a class="program" href={programs.dsm.href}>
+          <span class="code">{programs.dsm.code}</span>
+          <h3><em>{programs.dsm.name}</em></h3>
+          <p>Para manchas que clareiam e voltam. Entender os gatilhos do seu melasma e manter a pele sob controle a longo prazo.</p>
+          <span class="more">Saber mais</span>
+        </a>
+        <a class="program" href={programs.dsa.href}>
+          <span class="code">{programs.dsa.code}</span>
+          <h3><em>{programs.dsa.name}</em></h3>
+          <p>Para a acne adulta que insiste em voltar. Descobrir o que alimenta as inflamações e cuidar de dentro e de fora.</p>
+          <span class="more">Saber mais</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS: cartões-postais -->
+  <section class="section sand">
+    <div class="container">
+      <div class="head center">
+        <span class="hand side">recadinhos de quem já passou por aqui</span>
+        <h2>Depoimentos</h2>
+      </div>
+      <div class="cards">
+        {[0, 1, 2].map((i) => (
+          <figure class="postcard" style={`transform: rotate(${[-1.5, 1, -0.5][i]}deg)`}>
+            <span class="stamp"><Doodle name="sun" />{site.city}<br />PR</span>
+            <blockquote>[Depoimento real de paciente, aguardando envio]</blockquote>
+            <figcaption class="from">— nome da paciente</figcaption>
+            {i === 1 && <span class="sticker">arrasou!</span>}
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="section closing">
+    <div class="container narrow center">
+      <Doodle name="heart" class="close-heart" />
+      <h2>Vamos <em>conversar?</em></h2>
+      <p class="sub">Me conta o que você está vivendo com a sua pele. Eu respondo pessoalmente.</p>
+      <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Chamar a Angie no WhatsApp</a>
+      <p class="hand sign">com gentileza, não com força ♡ Angie</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero2 { position: relative; }
+  .photo { position: relative; height: 62svh; min-height: 360px; max-height: 760px; overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 38% 45%; }
+  .photo-wave { position: absolute; left: 0; right: 0; bottom: 0; }
+  .photo-note { position: absolute; right: 8%; top: 30%; color: var(--petroleo); font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); transform: rotate(-6deg); text-shadow: 0 0 10px rgb(247 241 231 / .95), 0 0 2px rgb(247 241 231 / .9); display: grid; justify-items: start; }
+  .photo-note :global(.photo-arrow) { width: 42px; color: var(--petroleo); transform: rotate(40deg) scaleX(-1); margin-left: -10px; }
+  .hero2-grid { display: grid; gap: 1rem 4rem; padding-block: 1.5rem clamp(3rem, 2rem + 3vw, 5rem); }
+  @media (min-width: 900px) { .hero2-grid { grid-template-columns: 1.1fr .9fr; align-items: end; } .photo { height: 70svh; } .photo :global(img) { object-position: 30% 48%; } }
+
+  .hero { padding-block: clamp(2.5rem, 2rem + 4vw, 5.5rem) clamp(3rem, 2rem + 3vw, 4.5rem); overflow: hidden; }
+  .hero-grid { display: grid; gap: 3.5rem; align-items: center; }
+  .hello { display: inline-flex; align-items: center; gap: .4rem; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .8rem; }
+  .hero :global(.hello-sun) { width: 34px; color: var(--terracota); }
+  .hero h1 { max-width: 14ch; }
+  .lead { font-size: var(--step-1); line-height: 1.6; color: var(--text-soft); max-width: 34rem; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; margin: 2rem 0 1.6rem; }
+  .cta-note { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.45rem; transform: rotate(-2deg); }
+  .cta-note :global(.cta-arrow) { width: 46px; color: var(--terracota); transform: scaleX(-1) rotate(10deg); }
+  .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); margin: 0; }
+
+  .hero-art { position: relative; width: min(82vw, 400px); justify-self: center; }
+  .sun { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--terracota); right: -14%; top: -9%; }
+  .hero-art .polaroid { position: relative; }
+  .hero-art :global(.art-wave) { position: absolute; width: 40%; left: -16%; bottom: -8%; color: var(--petroleo); }
+  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 5rem; } }
+
+  .cycle { display: grid; gap: 3rem; align-items: start; }
+  .side { display: block; font-size: 1.7rem; margin-bottom: .8rem; transform: rotate(-2deg); }
+  .cycle .note { margin-top: 2rem; }
+  @media (min-width: 900px) { .cycle { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+
+  .sea :global(.sea-wave) { width: 60px; color: #e8b493; margin-bottom: 1rem; }
+  .sea .sub.light, .code.light { color: var(--on-dark-soft); }
+  .sea .item p { color: var(--on-dark-soft); }
+  .sea .item h3 em { color: var(--espuma); }
+  .num.hand { font-size: 3.4rem; opacity: 1; color: #e8b493; }
+
+  .programs { display: grid; gap: 1.5rem; }
+  .program { display: block; text-decoration: none; color: inherit; padding: 2rem 0; border-top: 1px solid var(--line); }
+  .program:last-child { border-bottom: 1px solid var(--line); }
+  .program h3 { font-size: var(--step-2); }
+  .program h3 em { color: var(--petroleo); }
+  .program p { color: var(--text-soft); max-width: 32rem; }
+  .program:hover h3 em { color: var(--accent-text); }
+  @media (min-width: 768px) { .programs { grid-template-columns: 1fr 1fr; gap: 4rem; } .program:last-child { border-bottom: 0; } .program { border-bottom: 0; } }
+
+  .cards { display: grid; gap: 2rem; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); gap: 1.6rem; } }
+
+  .closing :global(.close-heart) { width: 40px; color: var(--terracota); margin: 0 auto 1rem; display: block; }
+  .closing .btn { margin-top: 1rem; }
+  .sign { font-size: 1.7rem; margin-top: 2rem; }
+</style>
