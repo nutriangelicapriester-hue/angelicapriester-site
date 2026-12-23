@@ -18,7 +18,7 @@ export const site = {
 export const feedInstagram = 'mJBXzYjnsXndEPKOeAlJ';
 
 // Links. Enquanto estiverem vazios, os botões abrem o WhatsApp com a mensagem pronta.
-export const linkListaVip = '';
+export const linkListaVip = 'https://chat.whatsapp.com/FnahdiJA4Kw3BcJVlixbEJ';
 export const linkTipoDePele = '';
 
 // Feedbacks reais e autorizados. Enquanto a lista estiver vazia, a seção não aparece no site publicado.
