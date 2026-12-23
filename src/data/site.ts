@@ -7,13 +7,15 @@ export const site = {
   years: 9,
   whatsapp: '5546991205575',
   whatsappDisplay: '(46) 99120-5575',
-  instagram: 'https://www.instagram.com/nutriangepriester/',
-  instagramHandle: '@nutriangepriester',
+  instagram: 'https://www.instagram.com/nutriesteticista.ange/',
+  instagramHandle: '@nutriesteticista.ange',
   city: 'Francisco Beltrão',
   state: 'PR',
-  // TODO: endereço do consultório
-  address: 'Endereço do consultório',
 };
+
+// Feedbacks reais e autorizados. Enquanto a lista estiver vazia, a seção não aparece no site publicado.
+// Exemplo: { texto: 'texto do feedback', nome: 'M. S.' }
+export const feedbacks: { texto: string; nome: string }[] = [];
 
 export const programs = {
   dsm: { code: 'DSM', name: 'Domine seu Melasma', href: '/tratamento-melasma' },

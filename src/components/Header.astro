@@ -3,11 +3,10 @@ import Logo from './Logo.astro';
 import { waLink } from '../lib/wa';
 const { waMessage, overlay = false } = Astro.props;
 const nav = [
-  { href: '/sobre', label: 'Sobre' },
-  { href: '/acompanhamentos', label: 'Acompanhamentos' },
-  { href: '/resultados', label: 'Resultados' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/contato', label: 'Contato' },
+  { href: '/sobre', label: 'Sobre mim' },
+  { href: '/#abordagem', label: 'Abordagem' },
+  { href: '/#como-funciona', label: 'Como funciona' },
+  { href: '/#duvidas', label: 'Dúvidas' },
 ];
 const path = Astro.url.pathname;
 ---
@@ -21,7 +20,7 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
 
-    <a class="btn btn-primary cta" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-header">Agendar conversa</a>
+    <a class="btn btn-primary cta" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-header">Falar comigo</a>
 
     <details class="mobile">
       <summary aria-label="Abrir menu"><span></span><span></span></summary>
@@ -29,7 +28,7 @@ const path = Astro.url.pathname;
         <ul>
           {nav.map((i) => <li><a href={i.href}>{i.label}</a></li>)}
         </ul>
-        <a class="btn btn-primary" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-menu">Agendar conversa</a>
+        <a class="btn btn-primary" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-menu">Falar comigo</a>
       </div>
     </details>
   </div>
@@ -43,6 +42,9 @@ const path = Astro.url.pathname;
     h.querySelector('details')?.addEventListener('toggle', on);
     on();
   }
+  // fecha o menu do celular ao escolher uma seção
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile');
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { menu.open = false; }));
 </script>
 
 <style>

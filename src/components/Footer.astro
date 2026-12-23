@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import Doodle from './Doodle.astro';
 import Letra from './Letra.astro';
-import { site, programs } from '../data/site';
+import { site } from '../data/site';
 import { waLink } from '../lib/wa';
 const year = new Date().getFullYear();
 ---
@@ -17,23 +17,13 @@ const year = new Date().getFullYear();
       <p class="small">{site.role} · {site.crn}<br />{site.city} ({site.state}) e online para todo o Brasil</p>
     </div>
 
-    <nav aria-label="Acompanhamentos">
-      <h2>Acompanhamentos</h2>
-      <ul>
-        <li><a href={programs.dsm.href}>{programs.dsm.name}</a></li>
-        <li><a href={programs.dsa.href}>{programs.dsa.name}</a></li>
-        <li><a href="/resultados">Resultados</a></li>
-        <li><a href="/perguntas-frequentes">Perguntas frequentes</a></li>
-      </ul>
-    </nav>
-
     <nav aria-label="Site">
       <h2>Site</h2>
       <ul>
         <li><a href="/sobre">Sobre a Angélica</a></li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/contato">Contato</a></li>
-        <li><a href="/politica-de-privacidade">Política de privacidade</a></li>
+        <li><a href="/#abordagem">Abordagem</a></li>
+        <li><a href="/#como-funciona">Como funciona</a></li>
+        <li><a href="/#duvidas">Dúvidas</a></li>
       </ul>
     </nav>
 
@@ -42,7 +32,7 @@ const year = new Date().getFullYear();
       <ul class="contact">
         <li><a href={waLink()} target="_blank" rel="noopener" data-cta="whatsapp-rodape"><Icon name="whatsapp" /> {site.whatsappDisplay}</a></li>
         <li><a href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> {site.instagramHandle}</a></li>
-        <li><span><Icon name="pin" /> {site.address}<br />{site.city} · {site.state}</span></li>
+        <li><span><Icon name="pin" /> {site.city} · {site.state}</span></li>
       </ul>
     </div>
   </div>
@@ -55,7 +45,7 @@ const year = new Date().getFullYear();
 <style>
   .site-footer { background: var(--petroleo); color: var(--on-dark-soft); padding-block: 4.5rem 2rem; font-size: .9rem; border-top: 1px solid rgb(247 241 231 / .12); }
   .grid { display: grid; gap: 2.5rem; }
-  @media (min-width: 768px) { .grid { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+  @media (min-width: 768px) { .grid { grid-template-columns: 1.6fr 1fr 1.2fr; } }
   h2 { font-family: var(--font-sans); font-size: .72rem; font-weight: 400; letter-spacing: .18em; text-transform: uppercase; color: var(--on-dark-soft); margin-bottom: 1rem; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
   a { color: var(--espuma); text-decoration: none; }
