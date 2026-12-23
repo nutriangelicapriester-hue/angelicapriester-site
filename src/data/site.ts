@@ -2,7 +2,7 @@
 export const site = {
   name: 'Angélica Priester',
   role: 'Nutricionista e Esteticista',
-  url: 'https://angelicapriester.com.br',
+  url: 'https://angelicapriester.com',
   crn: 'CRN-8 16894',
   years: 9,
   whatsapp: '5546991205575',
@@ -15,7 +15,11 @@ export const site = {
 
 // Código do feed do Behold (behold.so) que traz os últimos posts do Instagram.
 // Enquanto estiver vazio, aparecem fotos com link para o perfil.
-export const feedInstagram = '';
+export const feedInstagram = 'mJBXzYjnsXndEPKOeAlJ';
+
+// Links. Enquanto estiverem vazios, os botões abrem o WhatsApp com a mensagem pronta.
+export const linkListaVip = '';
+export const linkTipoDePele = '';
 
 // Feedbacks reais e autorizados. Enquanto a lista estiver vazia, a seção não aparece no site publicado.
 // Exemplo: { texto: 'texto do feedback', nome: 'M. S.' }

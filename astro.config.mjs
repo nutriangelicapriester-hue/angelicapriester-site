@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://angelicapriester.com.br',
+  site: 'https://angelicapriester.com',
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [sitemap()],

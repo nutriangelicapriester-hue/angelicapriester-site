@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import Doodle from '../components/Doodle.astro';
 import WaveEdge from '../components/WaveEdge.astro';
 import Letra from '../components/Letra.astro';
-import { site, feedbacks, feedInstagram } from '../data/site';
+import { site, feedbacks, feedInstagram, linkListaVip, linkTipoDePele } from '../data/site';
 import { waLink } from '../lib/wa';
 import varanda from '../assets/fotos/angelica-varanda.jpg';
 import retrato from '../assets/fotos/angelica-retrato.jpg';
@@ -214,6 +214,15 @@ const faqs = [
           </article>
         ))}
       </div>
+      <div class="digital reveal">
+        <Doodle name="shell" class="digital-concha" />
+        <div>
+          <span class="hand">ainda não sabe qual é a sua pele?</span>
+          <h3>Descubra Seu Tipo de Pele</h3>
+          <p>Meu material digital para você conhecer a sua pele antes de comprar o próximo produto.</p>
+        </div>
+        <a class="btn btn-primary" href={linkTipoDePele || zap('Descubra Seu Tipo de Pele')} target="_blank" rel="noopener" data-cta="tipo-de-pele">Quero descobrir</a>
+      </div>
       <p class="presencial reveal"><span class="hand">está em {site.city}?</span> Também faço limpeza de pele e tratamentos presenciais. Eles complementam o cuidado, mas não são obrigatórios.</p>
     </div>
   </section>
@@ -366,7 +375,19 @@ const faqs = [
     </div>
   </section>
 
-  <WaveEdge color={MAR} bg={ESPUMA} />
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+
+  <!-- LISTA VIP -->
+  <section class="section sand vip-sec" id="lista-vip">
+    <div class="container narrow center reveal">
+      <span class="hand side">ainda não é a sua hora?</span>
+      <h2>Entra na minha <em>lista VIP</em></h2>
+      <p class="sub">É um grupo no WhatsApp onde eu compartilho materiais sobre pele, alimentação e skincare. Você vai conhecendo o meu trabalho no seu tempo.</p>
+      <a class="btn btn-primary" href={linkListaVip || waLink('Oi, Ange! Vim pelo site e quero entrar na lista VIP.')} target="_blank" rel="noopener" data-cta="lista-vip"><Icon name="whatsapp" /> Quero entrar na lista VIP</a>
+    </div>
+  </section>
+
+  <WaveEdge color={MAR} bg={AREIA} />
 
   <!-- FECHAMENTO -->
   <section class="section sea closing" id="contato">
@@ -437,6 +458,17 @@ const faqs = [
   .presencial { margin: clamp(3rem, 2.5rem + 2vw, 4.5rem) 0 0; color: var(--text-soft); max-width: 42rem; }
   .presencial .hand { display: block; font-size: 1.6rem; margin-bottom: .3rem; }
   @media (min-width: 768px) { .programas { grid-template-columns: 1fr 1fr; } .avulsos { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+  .digital { margin-top: clamp(3.5rem, 3rem + 2vw, 5rem); background: rgb(168 184 170 / .32); border-radius: 10px; padding: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); display: grid; gap: 1.4rem; align-items: center; justify-items: start; }
+  .digital :global(.digital-concha) { width: 58px; color: var(--terracota-escura); }
+  .digital .hand { font-size: 1.55rem; }
+  .digital h3 { font-size: var(--step-2); margin: .3rem 0 .4rem; }
+  .digital p { color: var(--text-soft); margin: 0; }
+  @media (min-width: 900px) { .digital { grid-template-columns: auto 1fr auto; gap: 2.2rem; } }
+
+  /* LISTA VIP */
+  .vip-sec { padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem); }
+  .vip-sec .btn { margin-top: .8rem; }
 
   /* FOLHA DO COMPARATIVO */
   .abord { display: flex; width: fit-content; }

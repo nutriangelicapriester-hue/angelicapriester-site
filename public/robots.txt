@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://angelicapriester.com.br/sitemap-index.xml
+Sitemap: https://angelicapriester.com/sitemap-index.xml
