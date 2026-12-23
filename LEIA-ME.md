@@ -1,10 +1,8 @@
 # Site Angélica Priester · Nutrição e Estética
 
-Este ramo (`hostinger`) é o que a Hostinger publica. O ramo `main` guarda a versão anterior do site, em Astro.
+Este ramo (`hostinger`) é o site pronto, que a Hostinger publica. Não editar aqui.
 
-Como atualizar pelo Claude:
-1. Editar o design "Site Angélica Priester, nutriesteticista da pele" (arquivo `Estrutura-Antiga.dc.html`).
-2. Rodar `python3 _ferramentas/gerar.py` com esse arquivo. Ele recria o `index.html`.
-3. Enviar para o ramo `hostinger`.
-
-A seção de depoimentos fica fora do ar enquanto tiver texto provisório.
+O código fica no ramo `novo-site`. Para atualizar:
+1. Editar no ramo `novo-site` (links, feedbacks e Instagram ficam em `src/data/site.ts`).
+2. Rodar `npm ci` e `npx astro build`.
+3. Copiar o conteúdo de `dist/` para este ramo, mantendo `.htaccess` e este arquivo.
