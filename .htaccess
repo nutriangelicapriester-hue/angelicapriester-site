@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Arquivos internos não aparecem no site
+RewriteRule ^(\.git|_ferramentas)(/|$) - [F,L]
+RewriteRule ^LEIA-ME\.md$ - [F,L]
+
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+RewriteRule ^index$ / [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
