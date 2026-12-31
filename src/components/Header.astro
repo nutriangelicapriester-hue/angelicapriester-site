@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { waLink } from '../lib/wa';
 const { waMessage, overlay = false } = Astro.props;
 const nav = [
@@ -22,6 +23,8 @@ const path = Astro.url.pathname;
     </nav>
 
     <a class="btn btn-primary cta" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-header">Agendar conversa</a>
+
+    <a class="cta-m" href={waLink(waMessage)} target="_blank" rel="noopener" data-cta="whatsapp-header-mobile"><Icon name="whatsapp" /> Agendar</a>
 
     <details class="mobile">
       <summary aria-label="Abrir menu"><span></span><span></span></summary>
@@ -62,9 +65,19 @@ const path = Astro.url.pathname;
   .overlay:not(.scrolled) .mobile summary span { background: var(--espuma); }
   .overlay:not(.scrolled) .cta { background: transparent; border-color: rgb(247 241 231 / .6); color: var(--espuma); }
 
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 76px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
   .brand { text-decoration: none; }
   .nav, .cta { display: none; }
+  .bar { gap: .6rem; }
+  .brand { margin-right: auto; }
+  .cta-m {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .4rem .95rem;
+    border-radius: var(--pill); background: var(--petroleo); color: var(--espuma);
+    font-size: .82rem; font-weight: 500; text-decoration: none;
+    transition: transform .16s var(--ease-out), background-color .2s ease;
+  }
+  .cta-m:active { transform: scale(.97); }
+  .cta-m :global(svg) { width: 16px; height: 16px; }
 
   .mobile summary {
     list-style: none; cursor: pointer; width: 44px; height: 44px;
@@ -84,7 +97,9 @@ const path = Astro.url.pathname;
   .panel .btn { width: 100%; }
 
   @media (min-width: 960px) {
-    .mobile { display: none; }
+    .bar { min-height: 76px; }
+    .mobile, .cta-m { display: none; }
+    .brand { margin-right: 0; }
     .nav { display: block; }
     .cta { display: inline-flex; min-height: 42px; padding: .55rem 1.3rem; font-size: .88rem; border: 1px solid transparent; }
     .nav ul { display: flex; gap: 2.2rem; list-style: none; margin: 0; padding: 0; }

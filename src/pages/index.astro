@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Doodle from '../components/Doodle.astro';
@@ -12,7 +12,14 @@ import retrato from '../assets/fotos/angelica-retrato.jpg';
 import consultorio from '../assets/fotos/angelica-consultorio.jpg';
 import oculos from '../assets/fotos/angelica-oculos.jpg';
 import varanda2 from '../assets/fotos/angelica-varanda-2.jpg';
+import varandaRecorte from '../assets/fotos/angelica-varanda-recorte.jpg';
 
+// Abertura com recorte diferente por tela: celular foca no rosto, desktop mostra a cena inteira.
+const heroM = await getImage({ src: varandaRecorte, widths: [480, 780, 1100], format: 'webp' });
+const heroD = await getImage({ src: varanda, widths: [768, 1080, 1500], format: 'webp' });
+
+const msgDsm = 'Oi, Ange! Vim pelo site e quero saber mais sobre o Domine seu Melasma.';
+const msgDsa = 'Oi, Ange! Vim pelo site e quero saber mais sobre o Domine sua Acne.';
 const msg = 'Oi, Ange! Vim pelo site e quero entender o que está acontecendo com a minha pele.';
 
 // cores das seções (para as ondas)
@@ -48,24 +55,25 @@ const faqs = [
 >
   <!-- ABERTURA -->
   <section class="hero">
-    <div class="photo">
-      <Image src={varanda} alt="Angélica Priester sorrindo na varanda, com o braço tatuado apoiado no parapeito" widths={[480, 768, 1080, 1500]} sizes="100vw" loading="eager" fetchpriority="high" />
-      <span class="hand photo-note">essa sou eu ☀<Doodle name="arrow-down" class="photo-arrow" /></span>
-      <div class="photo-wave"><WaveEdge color={ESPUMA} /></div>
+    <div class="hero-media">
+      <picture>
+        <source media="(min-width: 900px)" srcset={heroD.srcSet.attribute} sizes="50vw" />
+        <img src={heroM.src} srcset={heroM.srcSet.attribute} sizes="100vw" width="1100" height="1375" alt="Angélica Priester sorrindo na varanda, com o braço tatuado apoiado no parapeito" fetchpriority="high" decoding="async" />
+      </picture>
+      <span class="hand photo-note" aria-hidden="true">essa sou eu <Doodle name="sun" class="note-sun" /><Doodle name="arrow-down" class="photo-arrow" /></span>
+      <div class="hero-wave"><WaveEdge color={ESPUMA} /></div>
     </div>
-    <div class="container hero-grid">
-      <div>
-        <span class="hand hello">oi, maravilhosa!</span>
-        <h1>Sua pele precisa ser <em class="grifo">compreendida</em>, não combatida.</h1>
+    <div class="hero-copy">
+      <span class="hand hello">oi, maravilhosa!</span>
+      <h1>Sua pele precisa ser <em class="grifo">compreendida</em>, não combatida.</h1>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
+        <span class="hand cta-note"><Doodle name="arrow" class="cta-arrow" />quem responde sou eu, viu?</span>
       </div>
-      <div>
-        <p class="lead">Eu sou a Angélica, mas pode me chamar de Ange. Sou nutricionista e esteticista e cuido de mulheres com melasma e acne de dentro, com alimentação, e de fora, com skincare feito para a sua pele.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><Icon name="whatsapp" /> Quero entender minha pele</a>
-          <span class="hand cta-note"><Doodle name="arrow" class="cta-arrow" />quem responde sou eu, viu?</span>
-        </div>
-        <p class="reg">Nutricionista {site.crn} · {site.years} anos de experiência · Online e em {site.city}</p>
-      </div>
+    </div>
+    <div class="hero-lead">
+      <p class="lead">Eu sou a Angélica, mas pode me chamar de Ange. Sou nutricionista e esteticista e cuido de mulheres com melasma e acne de dentro, com alimentação, e de fora, com skincare feito para a sua pele.</p>
+      <p class="reg">Nutricionista {site.crn} · {site.years} anos de experiência · Online e em {site.city}</p>
     </div>
   </section>
 
@@ -84,9 +92,9 @@ const faqs = [
         </ul>
       </div>
       <div class="reveal">
-        <h2>Melhora, piora, <em>melhora de novo.</em></h2>
+        <h2 class="big">Melhora, piora, <em>melhora de novo.</em></h2>
         <p class="sub">Por algumas semanas a pele responde. Depois a mancha volta, as espinhas voltam, e fica a sensação de que você fez alguma coisa errada.</p>
-        <p class="sub">Você não fez. Na maioria das vezes, o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele.</p>
+        <p class="sub"><strong>Você não fez.</strong> Na maioria das vezes, o tratamento olhou só para a superfície. Melasma e acne têm a ver com hormônios, inflamação, intestino, alimentação, sono, sol e a forma como você cuida da pele.</p>
         <div class="note">
           <span class="tape" aria-hidden="true"></span>
           <span class="hand">nota da Ange:</span>
@@ -99,21 +107,20 @@ const faqs = [
   <WaveEdge color={MAR} bg={AREIA} />
 
   <!-- DE DENTRO PARA FORA (o mar) -->
-  <section class="section sea">
+  <section class="section sea deep">
     <div class="container">
-      <div class="head reveal">
-        <Doodle name="wave" class="sea-wave" />
-        <h2>Por que <em>de dentro para fora</em></h2>
-        <p class="sub light">A pele é a superfície. A saúde, as profundezas.</p>
-      </div>
-      <div class="numbered two">
-        <article class="item reveal">
+      <h2 class="manifesto reveal">A pele é a superfície. <em>A saúde, as profundezas.</em></h2>
+      <p class="sub light deep-lead reveal">Por isso eu trato de dentro para fora, as duas frentes ao mesmo tempo:</p>
+      <div class="fronts">
+        <article class="front reveal">
           <span class="num hand">1</span>
-          <div><h3><em>De dentro</em></h3><span class="code light">Nutrição</span><p>Intestino, inflamação, hormônios, os nutrientes que a pele usa para se reparar e a sua relação com a comida, sem terrorismo nutricional.</p></div>
+          <h3><em>De dentro</em> <span>Nutrição</span></h3>
+          <p>Intestino, inflamação, hormônios, os nutrientes que a pele usa para se reparar e a sua relação com a comida, sem terrorismo nutricional.</p>
         </article>
-        <article class="item reveal">
+        <article class="front reveal">
           <span class="num hand">2</span>
-          <div><h3><em>De fora</em></h3><span class="code light">Estética</span><p>Skincare personalizado e sem excesso, cuidado com a barreira da pele e fotoproteção que funciona no seu dia a dia.</p></div>
+          <h3><em>De fora</em> <span>Estética</span></h3>
+          <p>Skincare personalizado e sem excesso, cuidado com a barreira da pele e fotoproteção que funciona no seu dia a dia.</p>
         </article>
       </div>
     </div>
@@ -125,22 +132,30 @@ const faqs = [
   <section class="section" id="acompanhamentos">
     <div class="container">
       <div class="head reveal">
-        <span class="hand side">por onde começar?</span>
-        <h2>Acompanhamentos</h2>
+        <h2>Por onde <em>começar?</em></h2>
+        <p class="sub">Dois acompanhamentos, cada um pensado para uma pele. Se ficar em dúvida, me chama que eu te ajudo a escolher.</p>
       </div>
       <div class="programs">
-        <a class="program reveal" href={programs.dsm.href}>
+        <article class="program reveal">
+          <p class="program-word" aria-hidden="true">Melasma</p>
           <span class="code">{programs.dsm.code}</span>
-          <h3><em>{programs.dsm.name}</em></h3>
+          <h3><a href={programs.dsm.href}>{programs.dsm.name}</a></h3>
           <p>Para manchas que clareiam e voltam. Entender os gatilhos do seu melasma e manter a pele sob controle a longo prazo.</p>
-          <span class="more">Saber mais</span>
-        </a>
-        <a class="program reveal" href={programs.dsa.href}>
+          <div class="program-actions">
+            <a class="btn btn-primary" href={waLink(msgDsm)} target="_blank" rel="noopener" data-cta="whatsapp-dsm"><Icon name="whatsapp" /> Quero esse</a>
+            <a class="more" href={programs.dsm.href}>Saber mais</a>
+          </div>
+        </article>
+        <article class="program alt-card reveal">
+          <p class="program-word" aria-hidden="true">Acne</p>
           <span class="code">{programs.dsa.code}</span>
-          <h3><em>{programs.dsa.name}</em></h3>
+          <h3><a href={programs.dsa.href}>{programs.dsa.name}</a></h3>
           <p>Para a acne adulta que insiste em voltar. Descobrir o que alimenta as inflamações e cuidar de dentro e de fora.</p>
-          <span class="more">Saber mais</span>
-        </a>
+          <div class="program-actions">
+            <a class="btn btn-primary" href={waLink(msgDsa)} target="_blank" rel="noopener" data-cta="whatsapp-dsa"><Icon name="whatsapp" /> Quero esse</a>
+            <a class="more" href={programs.dsa.href}>Saber mais</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -154,12 +169,12 @@ const faqs = [
         <figure class="polaroid">
           <span class="tape" aria-hidden="true"></span>
           <Image src={retrato} alt="Angélica Priester com a mão no queixo, sorrindo" widths={[360, 540, 720]} sizes="(min-width: 900px) 380px, 80vw" />
-          <figcaption>prazer, Ange ♡</figcaption>
+          <figcaption>prazer, Ange <Doodle name="heart" class="cap-heart" /></figcaption>
         </figure>
         <Doodle name="sun" class="about-sun" />
       </div>
       <div class="reveal">
-        <h2>Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
+        <h2 class="big">Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
         <p class="sub">Sou formada em Nutrição e em Estética e Cosmetologia, com especializações em skincare personalizado, saúde intestinal e comportamento alimentar. Há {site.years} anos estudo a pele com lupa (e com muito artigo científico).</p>
         <p class="sub">Fora do consultório? Natureza, praia, um livro bom, trabalhos manuais e o meu Fusca. Já viajei de moto pilotando, hoje prefiro a vibe dos carros antigos.</p>
         <ul class="likes" aria-label="Coisas que a Ange ama">
@@ -179,8 +194,8 @@ const faqs = [
   <section class="section">
     <div class="container">
       <div class="head reveal">
-        <span class="hand side">sem pressa, sem receita pronta</span>
         <h2>Como <em>funciona</em></h2>
+        <p class="sub">Sem pressa e sem receita pronta. Do primeiro “oi” ao acompanhamento:</p>
       </div>
       <ol class="steps">
         {steps.map((s) => (
@@ -191,17 +206,18 @@ const faqs = [
           </li>
         ))}
       </ol>
+      <div class="steps-cta reveal">
+        <a class="btn btn-primary btn-lg" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-como-funciona"><Icon name="whatsapp" /> Dar o primeiro passo</a>
+      </div>
     </div>
   </section>
 
-  <WaveEdge color={AREIA} bg={ESPUMA} />
-
   <!-- DEPOIMENTOS: cartões-postais -->
-  <section class="section sand">
+  <WaveEdge color={AREIA} bg={ESPUMA} />
+  <section class="section sand testimonials">
     <div class="container">
       <div class="head center reveal">
-        <span class="hand side">recadinhos de quem já passou por aqui</span>
-        <h2>Depoimentos</h2>
+        <h2>Recadinhos de quem <em>já passou por aqui</em></h2>
       </div>
       <div class="cards">
         {[0, 1, 2].map((i) => (
@@ -223,7 +239,7 @@ const faqs = [
     <div class="container">
       <div class="explica-head reveal">
         <div>
-          <p class="retro explica-title">✦ Nutri Ange<br />te explica! ✦</p>
+          <h2 class="retro explica-title"><Doodle name="star" class="explica-star" />Nutri Ange<br /> te explica!</h2>
           <p class="sub">Ciência da pele explicada sem enrolação. Episódio novo toda semana.</p>
         </div>
         <a class="more" href="/blog">Ver todos os episódios</a>
@@ -231,7 +247,7 @@ const faqs = [
       <div class="reels">
         {episodes.map((e) => (
           <a class="reel reveal" href={e.href}>
-            <Image src={e.img} alt="" widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 85vw" />
+            <Image src={e.img} alt="" widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 78vw" />
             <span class="ep">{e.ep}</span>
             <p class="reel-title">{e.title[0]}<em>{e.title[1]}</em>{e.title[2]}</p>
           </a>
@@ -244,8 +260,7 @@ const faqs = [
   <section class="section faq-sec">
     <div class="container faq">
       <div class="reveal">
-        <span class="hand side">perguntou, a Ange responde</span>
-        <h2>Dúvidas <em>comuns</em></h2>
+        <h2>Perguntou, <em>a Ange responde</em></h2>
         <a class="more" href="/perguntas-frequentes">Todas as perguntas</a>
       </div>
       <div class="faq-list">
@@ -265,61 +280,119 @@ const faqs = [
   <section class="section sea closing">
     <div class="container narrow center reveal">
       <Letra name="gostou" class="gostou" />
-      <h2>Então vamos <em>conversar?</em></h2>
+      <h2 class="manifesto">Então vamos <em>conversar?</em></h2>
       <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu respondo pessoalmente.</p>
-      <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
-      <p class="hand sign">com gentileza, não com força ♡</p>
+      <a class="btn btn-light btn-lg" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-final"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
+      <p class="hand sign">com gentileza, não com força <Doodle name="heart" class="sign-heart" /></p>
       <Letra name="assinatura" class="assin" />
     </div>
   </section>
 </Base>
 
 <style>
-  /* ABERTURA */
-  .photo { position: relative; height: 62svh; min-height: 360px; max-height: 760px; overflow: hidden; }
-  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 38% 45%; }
-  .photo-wave { position: absolute; left: 0; right: 0; bottom: 0; }
-  .photo-note { position: absolute; right: 8%; top: 30%; color: var(--petroleo); font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem); transform: rotate(-6deg); text-shadow: 0 0 10px rgb(247 241 231 / .95), 0 0 2px rgb(247 241 231 / .9); display: grid; justify-items: start; }
-  .photo-note :global(.photo-arrow) { width: 42px; color: var(--petroleo); transform: rotate(40deg) scaleX(-1); margin-left: -10px; }
-  .hero-grid { display: grid; gap: 1rem 4rem; padding-block: 1.5rem clamp(3rem, 2rem + 3vw, 5rem); }
-  .hello { display: inline-block; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .8rem; }
-  .hero h1 { max-width: 14ch; }
-  .lead { font-size: var(--step-1); line-height: 1.6; color: var(--text-soft); max-width: 34rem; }
-  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.2rem; margin: 2rem 0 1.6rem; }
-  .cta-note { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.45rem; transform: rotate(-2deg); }
-  .cta-note :global(.cta-arrow) { width: 46px; color: var(--terracota); transform: scaleX(-1) rotate(10deg); }
-  .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); margin: 0; }
-  @media (min-width: 900px) { .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: end; } .photo { height: 70svh; } .photo :global(img) { object-position: 30% 48%; } }
+  /* ============ ABERTURA ============
+     Celular: foto fechada no rosto, título e botão logo abaixo (tudo na primeira tela).
+     Desktop: texto à esquerda, foto sangrando até a borda direita. */
+  .hero { display: grid; background: var(--espuma); }
+  .hero-media { position: relative; height: clamp(250px, 42svh, 440px); overflow: hidden; background: var(--espuma-2); }
+  .hero-media picture { display: contents; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; animation: hero-img 1.8s var(--ease-out) both; }
+  .hero-wave { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
+  .photo-note { position: absolute; right: 5%; top: 8%; z-index: 1; color: var(--petroleo); font-size: 1.7rem; transform: rotate(-6deg);
+    text-shadow: 0 0 10px rgb(247 241 231 / .95), 0 0 2px rgb(247 241 231 / .9); display: grid; justify-items: start; grid-template-columns: auto auto; align-items: center; column-gap: .3rem; }
+  .photo-note :global(.note-sun) { width: 28px; color: var(--terracota-escura); }
+  .photo-note :global(.photo-arrow) { grid-column: 1; width: 34px; color: var(--petroleo); transform: rotate(40deg) scaleX(-1); margin: .2rem 0 0 -6px; }
+
+  .hero-copy { position: relative; z-index: 2; padding: .2rem var(--gutter) 0; margin-top: -.6rem; }
+  .hello { display: inline-block; font-size: clamp(1.7rem, 1.5rem + 1vw, 2.5rem); transform: rotate(-3deg); margin-bottom: .3rem; }
+  .hero h1 { font-size: clamp(2.35rem, 1.5rem + 4.6vw, 5.6rem); line-height: 1.02; letter-spacing: -.025em; max-width: 13ch; margin-bottom: 1.2rem; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem; }
+  .cta-note { display: inline-flex; align-items: center; gap: .3rem; font-size: 1.35rem; transform: rotate(-2deg); }
+  .cta-note :global(.cta-arrow) { width: 40px; color: var(--terracota); transform: scaleX(-1) rotate(10deg); }
+
+  .hero-lead { padding: 2rem var(--gutter) 2.6rem; }
+  .lead { font-size: var(--step-1); line-height: 1.6; color: var(--text-soft); max-width: 34rem; margin-bottom: 1.2rem; }
+  .reg { font-size: .8rem; letter-spacing: .03em; color: var(--text-soft); margin: 0; }
+
+  /* Entrada: a foto "assenta" e o texto sobe junto. Só na abertura. */
+  .hello, .hero h1, .cta-row { animation: hero-up .9s var(--ease-out) both; }
+  .hero h1 { animation-delay: .08s; }
+  .cta-row { animation-delay: .18s; }
+  @keyframes hero-img { from { transform: scale(1.07); } }
+  @keyframes hero-up { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes hero-fade { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media img { animation: none; }
+    .hello, .hero h1, .cta-row { animation-name: hero-fade; }
+  }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; min-height: clamp(640px, calc(100svh - 76px), 900px); }
+    .hero-media { grid-area: 1 / 2 / 3 / 3; height: auto; min-height: 100%; }
+    .hero-media img { position: absolute; inset: 0; object-position: 40% 35%; }
+    .hero-wave { display: none; }
+    .photo-note { top: 12%; right: 8%; font-size: 2.3rem; }
+    .hero-copy, .hero-lead { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2)); padding-right: clamp(2rem, 4vw, 4.5rem); }
+    .hero-copy { grid-area: 1 / 1; align-self: end; margin-top: 0; padding-top: 3rem; }
+    .hello { margin-bottom: .5rem; }
+    .hero h1 { margin-bottom: 1.6rem; }
+    .hero-lead { grid-area: 2 / 1; padding-top: 2.4rem; padding-bottom: 3.5rem; }
+  }
 
   .side { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.7rem; margin-bottom: .8rem; transform: rotate(-2deg); }
   .side :global(.mini) { width: 28px; color: var(--terracota); }
+  .big { font-size: var(--step-4); line-height: 1.06; letter-spacing: -.02em; }
 
   /* CICLO */
   .cycle { display: grid; gap: 3rem; align-items: start; }
   .cycle .note { margin-top: 2rem; }
+  .cycle strong { color: var(--petroleo); }
   @media (min-width: 900px) { .cycle { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
 
-  /* MAR */
-  .sea :global(.sea-wave) { width: 60px; color: var(--sol); margin-bottom: 1rem; }
-  .sea .sub.light, .code.light { color: var(--on-dark-soft); }
-  .sea .item p { color: var(--on-dark-soft); }
-  .sea .item h3 em { color: var(--espuma); }
-  .num.hand { font-size: 3.4rem; opacity: 1; color: var(--sol); }
+  /* MAR: frase-manifesto em escala grande */
+  .manifesto { font-size: var(--step-5); line-height: 1.02; letter-spacing: -.025em; max-width: 16ch; }
+  .deep .manifesto em { display: block; }
+  .deep-lead { margin: 1.6rem 0 clamp(2.5rem, 2rem + 3vw, 4.5rem); font-size: var(--step-1); }
+  .sea .sub.light { color: var(--on-dark-soft); }
+  .fronts { display: grid; gap: 2.6rem; }
+  .front { position: relative; padding-top: 1.6rem; border-top: 1px solid rgb(247 241 231 / .22); }
+  .front .num { position: absolute; right: 0; top: .6rem; font-size: 3.6rem; line-height: 1; color: var(--sol); }
+  .front h3 { font-size: var(--step-3); margin-bottom: .6rem; }
+  .front h3 span { display: block; font-family: var(--font-sans); font-style: normal; font-size: .74rem; letter-spacing: .18em; text-transform: uppercase; color: var(--on-dark-soft); margin-top: .5rem; }
+  .front p { color: var(--on-dark-soft); max-width: 30rem; margin: 0; }
+  @media (min-width: 768px) { .fronts { grid-template-columns: 1fr 1fr; gap: 4.5rem; } }
 
-  /* ACOMPANHAMENTOS */
-  .programs { display: grid; gap: 1.5rem; }
-  .program { display: block; text-decoration: none; color: inherit; padding: 2rem 0 0; border-top: 1px solid var(--line); }
-  .program h3 { font-size: var(--step-2); }
-  .program h3 em { color: var(--petroleo); }
-  .program p { color: var(--text-soft); max-width: 32rem; }
-  .program:hover h3 em { color: var(--accent-text); }
-  @media (min-width: 768px) { .programs { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+  /* ACOMPANHAMENTOS: o coração do site, cartões grandes */
+  .programs { display: grid; gap: 1.2rem; }
+  .program { position: relative; overflow: hidden; isolation: isolate; padding: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); border-radius: 14px;
+    background: var(--petroleo); color: var(--on-dark-soft);
+    transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+  .program.alt-card { background: var(--espuma-2); background-image: var(--areia-txt); color: var(--text-soft); }
+  .program-word { position: absolute; z-index: -1; right: -.08em; top: -.22em; margin: 0; font-family: var(--font-serif); font-style: italic;
+    font-size: clamp(4.5rem, 2.4rem + 8vw, 8.5rem); line-height: 1; letter-spacing: -.04em; color: rgb(247 241 231 / .08); pointer-events: none; }
+  .alt-card .program-word { color: rgb(200 135 97 / .16); }
+  .program .code { color: var(--sol); margin-bottom: 1.4rem; }
+  .alt-card .code { color: var(--terracota-escura); }
+  .program h3 { font-size: var(--step-3); font-style: italic; line-height: 1.05; margin-bottom: .8rem; max-width: 10ch; }
+  .program h3 a { color: var(--espuma); text-decoration: none; }
+  .alt-card h3 a { color: var(--petroleo); }
+  .program h3 a::after { content: ''; position: absolute; inset: 0; z-index: 0; } /* cartão inteiro clicável */
+  .program p { max-width: 28rem; margin-bottom: 1.8rem; }
+  .program-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+  .program:not(.alt-card) .btn-primary { background: var(--espuma); color: var(--petroleo); }
+  .program:not(.alt-card) .btn-primary:hover { background: #fff; }
+  .program:not(.alt-card) .more { color: var(--espuma); }
+  @media (hover: hover) and (pointer: fine) {
+    .program:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -30px rgb(36 76 74 / .55); }
+  }
+  @media (min-width: 768px) { .programs { grid-template-columns: 1fr 1fr; gap: 1.6rem; } .program { min-height: 26rem; display: flex; flex-direction: column; justify-content: flex-end; } }
 
   /* SOBRE */
   .about { display: grid; gap: 3.5rem; align-items: center; }
   .about-art { position: relative; width: min(78vw, 380px); justify-self: center; }
   .about-art .polaroid { transform: rotate(-2.5deg); }
   .about-art :global(.about-sun) { position: absolute; width: 64px; right: -22px; top: -26px; color: var(--terracota); }
+  .polaroid figcaption :global(.cap-heart) { display: inline-block; width: 22px; vertical-align: -2px; color: var(--terracota); }
   .likes { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
   .likes li { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--petroleo); }
   .likes :global(svg) { width: 30px; color: var(--terracota); }
@@ -328,12 +401,13 @@ const faqs = [
 
   /* COMO FUNCIONA */
   .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.2rem; }
-  .steps li { position: relative; padding-left: 3.2rem; }
-  .step-n { position: absolute; left: 0; top: -.4rem; font-size: 3rem; color: var(--terracota-escura); }
+  .steps li { position: relative; padding-left: 3.4rem; }
+  .step-n { position: absolute; left: 0; top: -.5rem; font-size: 3.2rem; color: var(--terracota-escura); }
   .steps h3 { margin-bottom: .3rem; }
   .steps p { color: var(--text-soft); margin: 0; }
+  .steps-cta { margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
   @media (min-width: 768px) { .steps { grid-template-columns: 1fr 1fr; gap: 2.5rem 4rem; } }
-  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } .steps li { padding-left: 0; padding-top: 3.4rem; } .step-n { top: 0; } }
+  @media (min-width: 1080px) { .steps { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } .steps li { padding-left: 0; padding-top: 3.6rem; } .step-n { top: 0; } }
 
   /* DEPOIMENTOS */
   .cards { display: grid; gap: 2rem; }
@@ -342,7 +416,9 @@ const faqs = [
   /* NUTRI ANGE TE EXPLICA */
   .explica-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; margin-bottom: 2.5rem; }
   .explica-title { font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem); line-height: 1; color: var(--petroleo); margin: 0 0 .8rem; }
-  .reels { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .explica-title :global(.explica-star) { display: inline-block; width: .7em; margin-right: .2em; vertical-align: .02em; color: var(--terracota); }
+  .reels { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .reels::-webkit-scrollbar { display: none; }
   .reels > * { scroll-snap-align: start; }
   @media (min-width: 768px) { .reels { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; gap: 1.4rem; } }
 
@@ -351,17 +427,19 @@ const faqs = [
   .faq { display: grid; gap: 2.5rem; }
   .faq-list details { border-bottom: 1px solid var(--line); }
   .faq-list details:first-child { border-top: 1px solid var(--line); }
-  .faq-list summary { cursor: pointer; list-style: none; padding: 1.3rem 2.5rem 1.3rem 0; position: relative; font-family: var(--font-serif); font-size: var(--step-1); color: var(--petroleo); }
+  .faq-list summary { cursor: pointer; list-style: none; padding: 1.3rem 2.5rem 1.3rem 0; position: relative; font-family: var(--font-serif); font-size: var(--step-1); color: var(--petroleo); transition: color .2s ease; }
+  .faq-list summary:hover { color: var(--accent-text); }
   .faq-list summary::-webkit-details-marker { display: none; }
-  .faq-list summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-family: var(--font-hand); font-size: 2rem; color: var(--terracota-escura); transition: transform .2s ease; }
+  .faq-list summary::after { content: '+'; position: absolute; right: .3rem; top: 50%; transform: translateY(-50%); font-family: var(--font-hand); font-size: 2rem; color: var(--terracota-escura); transition: transform .25s var(--ease-out); }
   .faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
   .faq-list p { color: var(--text-soft); padding-bottom: 1.3rem; margin: 0; }
   @media (min-width: 900px) { .faq { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
 
   /* FECHAMENTO */
-  .closing :global(.close-heart) { width: 40px; color: var(--sol); margin: 0 auto 1rem; display: block; }
+  .closing .manifesto { margin-inline: auto; }
   .closing .btn { margin-top: 1rem; }
-  .sign { font-size: 1.8rem; margin: 2.2rem 0 .6rem; }
+  .sign { font-size: 1.8rem; margin: 2.4rem 0 .6rem; }
+  .sign :global(.sign-heart) { display: inline-block; width: 26px; vertical-align: -3px; color: var(--sol); }
   .closing :global(.gostou) { width: 150px; color: var(--sol); margin: 0 auto 1.2rem; transform: rotate(-4deg); }
   .closing :global(.assin) { width: 230px; color: var(--espuma); margin: 0 auto; }
 </style>

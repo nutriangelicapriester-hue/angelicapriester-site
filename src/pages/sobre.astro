@@ -55,13 +55,14 @@ const ld = [
         <p class="lead">Nutricionista e esteticista. Há {site.years} anos eu ajudo mulheres a entender o que a pele está tentando dizer, e a cuidar dela de dentro e de fora.</p>
         <p class="sub">Sou daquelas que leem o artigo inteiro, não só o resumo. Gosto de entender o mecanismo e de ligar os pontos entre o que você come, como você vive e o que aparece no espelho. É isso que eu levo para cada atendimento.</p>
         <Letra name="assinatura" class="intro-assin" />
+        <a class="btn btn-primary btn-lg" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre-topo"><Icon name="whatsapp" /> Conversar com a Ange</a>
         <p class="reg">Nutricionista {site.crn} · {site.city} ({site.state}) e online</p>
       </div>
       <div class="intro-art">
         <figure class="polaroid">
           <span class="tape" aria-hidden="true"></span>
           <Image src={consultorio} alt="Angélica Priester no consultório, com os diplomas na parede ao fundo" widths={[360, 540, 720]} sizes="(min-width: 900px) 400px, 80vw" loading="eager" fetchpriority="high" />
-          <figcaption>meu cantinho ☀</figcaption>
+          <figcaption>meu cantinho <Doodle name="sun" class="cap-sun" /></figcaption>
         </figure>
         <span class="hand art-note"><Doodle name="arrow" class="art-arrow" />os diplomas são de verdade, viu?</span>
       </div>
@@ -74,7 +75,7 @@ const ld = [
   <section class="section sea">
     <div class="container narrow center reveal">
       <Doodle name="wave" class="sea-wave" />
-      <h2>Eu não acredito em tratar a pele <em>com força.</em></h2>
+      <h2 class="manifesto">Eu não acredito em tratar a pele <em>com força.</em></h2>
       <p class="sub light">Ácidos demais, rotinas de dez passos, dietas que cortam tudo, promessas de pele perfeita em trinta dias. A pele responde mal à guerra. Ela melhora quando é compreendida: quando a gente descobre o que está desequilibrado e cuida disso com constância.</p>
       <p class="hand sign">com gentileza, não com força</p>
     </div>
@@ -93,8 +94,7 @@ const ld = [
         </figure>
       </div>
       <div class="reveal">
-        <span class="hand side">como eu cheguei aqui <Doodle name="shell" class="mini" /></span>
-        <h2>Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
+        <h2 class="big">Antes da <em>nutri &amp; esteticista</em>, existe a Angélica.</h2>
         <p class="sub todo">[Aqui entra a sua história, nas suas palavras: por que escolheu nutrição e estética, quando a pele virou o seu foco e o que te fez juntar as duas formações. Assim que você me mandar, eu escrevo este trecho.]</p>
         <p class="sub">Com o tempo, ficou claro para mim que tratar só por fora ou só por dentro deixava o trabalho pela metade. Por isso juntei as duas formações num atendimento só.</p>
         <p class="sub">Fora do consultório, sou uma pessoa simples. Gosto de natureza, de praia, de um livro bom e de trabalhos manuais. Já viajei de moto pilotando, e hoje ando por aí de Fusca. Tenho tatuagem, estilo próprio e nenhuma vontade de parecer alguém que eu não sou.</p>
@@ -114,8 +114,8 @@ const ld = [
   <section class="section">
     <div class="container">
       <div class="head reveal">
-        <span class="hand side">o que eu estudei (e sigo estudando)</span>
         <h2>Formação</h2>
+        <p class="sub">O que eu estudei (e sigo estudando).</p>
       </div>
       <ol class="formacao">
         {formacao.map((f, i) => (
@@ -138,8 +138,8 @@ const ld = [
   <section class="section sand">
     <div class="container">
       <div class="head center reveal">
-        <span class="hand side">combinados da Ange</span>
-        <h2>Como eu <em>atendo</em></h2>
+        <h2>Os <em>combinados</em> da Ange</h2>
+        <p class="sub">Como eu atendo, do primeiro “oi” em diante.</p>
       </div>
       <div class="notes">
         {valores.map((v) => (
@@ -162,7 +162,7 @@ const ld = [
       <h2>Então vamos <em>conversar?</em></h2>
       <p class="sub light">Me conta o que você está vivendo com a sua pele. Eu te explico como funcionam os acompanhamentos.</p>
       <div class="closing-actions">
-        <a class="btn btn-light" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
+        <a class="btn btn-light btn-lg" href={waLink(msg)} target="_blank" rel="noopener" data-cta="whatsapp-sobre"><Icon name="whatsapp" /> Chamar a Ange no WhatsApp</a>
         <a class="more light-link" href="/acompanhamentos">Ver acompanhamentos</a>
       </div>
     </div>
@@ -170,12 +170,16 @@ const ld = [
 </Base>
 
 <style>
-  .intro { padding-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
+  .intro { padding-top: clamp(2.5rem, 2rem + 4vw, 6rem); }
   .intro-grid { display: grid; gap: 3.5rem; align-items: center; }
   .hello { display: inline-block; font-size: clamp(1.9rem, 1.6rem + 1vw, 2.4rem); transform: rotate(-3deg); margin-bottom: .6rem; }
-  .intro h1 { max-width: 16ch; }
+  .intro h1 { font-size: clamp(2.35rem, 1.5rem + 3.2vw, 4.3rem); line-height: 1.03; letter-spacing: -.025em; max-width: 17ch; }
+  .intro .btn { margin-bottom: 1.2rem; }
+  .polaroid figcaption :global(.cap-sun) { display: inline-block; width: 26px; vertical-align: -4px; color: var(--terracota); }
+  .manifesto { font-size: var(--step-5); line-height: 1.02; letter-spacing: -.025em; }
+  .big { font-size: var(--step-4); line-height: 1.06; letter-spacing: -.02em; }
   .lead { font-family: var(--font-serif); font-size: var(--step-1); line-height: 1.55; color: var(--petroleo); }
-  .intro :global(.intro-assin) { width: 240px; color: var(--petroleo); margin: .6rem 0 1rem; }
+  .intro :global(.intro-assin) { display: block; width: 240px; color: var(--petroleo); margin: .6rem 0 1rem; }
   .reg { font-size: .78rem; letter-spacing: .04em; color: var(--text-soft); }
   .intro-art { position: relative; width: min(78vw, 400px); justify-self: center; }
   .art-note { position: absolute; left: -12%; bottom: -3.4rem; font-size: 1.4rem; display: inline-flex; align-items: center; gap: .3rem; transform: rotate(-3deg); white-space: nowrap; }
@@ -187,13 +191,11 @@ const ld = [
   .sea .sub.light { color: var(--on-dark-soft); }
   .sea .sign { font-size: 1.9rem; margin-top: 2rem; }
 
-  .side { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.7rem; margin-bottom: .8rem; transform: rotate(-2deg); }
-  .side :global(.mini) { width: 28px; color: var(--terracota); }
 
   .story { display: grid; gap: 3.5rem; align-items: center; }
   .story-art { width: min(74vw, 360px); justify-self: center; }
   .story-art .polaroid { transform: rotate(-2.5deg); }
-  .todo { background: rgb(200 135 97 / .12); border-left: 2px solid var(--terracota); padding: .8rem 1rem; font-style: italic; }
+  .todo { background: rgb(200 135 97 / .1); border: 1.5px dashed var(--terracota); border-radius: 6px; padding: .9rem 1.1rem; font-style: italic; }
   .likes { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
   .likes li { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-hand); font-size: 1.5rem; color: var(--petroleo); }
   .likes :global(svg) { width: 30px; color: var(--terracota); }

@@ -79,14 +79,15 @@ h1 em.grifo, h2 em.grifo { color: inherit; }
 /* Lista "já tentou?" riscada à mão */
 .tried { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
 .tried li { font-family: var(--font-hand); font-size: 1.65rem; color: var(--petroleo); position: relative; width: fit-content; padding-left: 2rem; }
-.tried li::before { content: '☐'; position: absolute; left: 0; top: .05em; font-family: var(--font-sans); font-size: 1.1rem; color: var(--text-soft); }
+.tried li::before { content: ''; position: absolute; left: .1rem; top: .55em; width: .95rem; height: .95rem; border: 1.5px solid var(--text-soft); border-radius: 3px; transform: rotate(-3deg); }
 .tried li::after { content: ''; position: absolute; left: 1.8rem; right: -4px; top: 55%; height: 2px; background: var(--terracota); transform: rotate(-1.5deg); border-radius: 2px; }
 
 /* Cards no estilo dos reels "Nutri Ange te explica!" */
 .reel { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 10px; overflow: hidden; text-decoration: none; isolation: isolate; }
 .reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
 .reel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(20 40 39 / .78), rgb(20 40 39 / .15) 60%, rgb(20 40 39 / .25)); }
-.reel:hover img { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) { .reel:hover img { transform: scale(1.04); } }
+.reel img { transition-timing-function: var(--ease-out); }
 .reel .reel-title { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.3rem; font-family: var(--font-sans); font-weight: 700; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); line-height: .95; letter-spacing: -.035em; color: var(--sol); margin: 0; }
 .reel .reel-title em { font-style: italic; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .reel .ep { position: absolute; top: 1rem; left: 1rem; font-family: var(--font-retro); font-size: .95rem; color: var(--sol); letter-spacing: .02em; background: rgb(20 40 39 / .6); padding: .15rem .7rem; border-radius: 999px; }
